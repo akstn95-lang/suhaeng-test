@@ -1,1 +1,1296 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수행평가 심화탐구 보고서 도우미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#1d2433; --sub:#5b6478; --line:#e2e6ef;
+  --pri:#3b5bdb; --pri2:#4c6ef5; --pri-soft:#edf2ff; --acc:#0ca678; --acc-soft:#e6fcf5;
+  --warn:#f59f00; --warn-soft:#fff9db; --bad:#e03131; --bad-soft:#fff5f5; --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.6}
+button{font-family:inherit}
+header{background:linear-gradient(120deg,#2b3a8c,#3b5bdb 55%,#1c7ed6);color:#fff;padding:18px 24px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.hwrap{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.logo small{display:block;font-size:12px;font-weight:500;opacity:.8;letter-spacing:0}
+.hspace{flex:1}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:30px;font-size:13px}
+.hbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:7px 11px;cursor:pointer;font-size:13px}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+.stepper{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.st{flex:1;min-width:110px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;transition:.15s;text-align:left}
+.st .n{font-size:11px;color:var(--sub);font-weight:700}
+.st .t{font-size:13px;font-weight:700;color:var(--sub)}
+.st.done{border-color:#b2f2bb;background:#f4fcf6}
+.st.done .n{color:var(--acc)}
+.st.on{border-color:var(--pri);background:var(--pri-soft);box-shadow:0 0 0 3px rgba(59,91,219,.12)}
+.st.on .t,.st.on .n{color:var(--pri)}
+.st.lock{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 3px rgba(20,30,60,.06),0 6px 20px rgba(20,30,60,.05);padding:24px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
+.lead{color:var(--sub);margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h3 .num{background:var(--pri);color:#fff;border-radius:7px;font-size:12px;padding:1px 8px}
+.guide{background:var(--pri-soft);border-left:4px solid var(--pri);border-radius:10px;padding:14px 16px;margin:10px 0 16px;font-size:14px}
+.guide b{color:#2b3a8c}
+.guide ul{margin:6px 0 0;padding-left:20px}
+.topicbox{background:#f8f9fc;border:1px dashed #c5cde0;border-radius:10px;padding:12px 14px;font-size:14px;color:#33405c;margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label.f .hint{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:6px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink);transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+.mono{font-family:"JetBrains Mono",Consolas,monospace}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:160px}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.55;cursor:wait}
+.b-pri{background:var(--pri);color:#fff}.b-pri:hover{background:#2f4ac0}
+.b-ai{background:linear-gradient(120deg,#7048e8,#4c6ef5);color:#fff}.b-ai:hover{filter:brightness(1.07)}
+.b-ok{background:var(--acc);color:#fff}.b-ok:hover{background:#099268}
+.b-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.b-ghost:hover{border-color:#adb5bd}
+.b-sm{padding:6px 10px;font-size:13px}
+.b-big{padding:14px 22px;font-size:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.fb{margin-top:14px;border-radius:12px;border:1.5px solid #d0bfff;background:#f8f5ff;padding:14px 16px;font-size:14.5px}
+.fb .fbh{font-weight:800;color:#5f3dc4;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb p{margin:6px 0}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.topics{grid-template-columns:1fr}}
+.tp{border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;background:#fff}
+.tp:hover{border-color:#91a7ff}
+.tp.sel{border-color:var(--pri);background:var(--pri-soft)}
+.tp .tag{display:inline-block;background:var(--pri);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.tp .tt{font-weight:800;margin-bottom:4px}
+.tp .td{font-size:13.5px;color:var(--sub)}
+.sugg{display:grid;gap:8px;margin-top:10px}
+.sg{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;transition:.15s}
+.sg:hover{border-color:#91a7ff;background:#fafbff}
+.sg .q{font-weight:700}
+.sg .w{font-size:13px;color:var(--sub);margin-top:3px}
+table.pc{width:100%;border-collapse:collapse;font-size:14px}
+table.pc th{background:#f1f3f9;font-weight:700;padding:8px;border:1px solid var(--line);font-size:13px}
+table.pc td{border:1px solid var(--line);padding:5px;text-align:center}
+table.pc td input[type=text]{padding:7px 8px;font-size:14px}
+table.pc input[type=checkbox]{transform:scale(1.2)}
+.canvas-wrap{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px;margin-top:10px}
+canvas{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);padding:6px 4px 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ana{margin-top:12px}
+.ana table{width:100%;border-collapse:collapse;font-size:14px}
+.ana th,.ana td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.ana th{background:#f1f3f9}
+.ok{color:var(--acc);font-weight:700}.ng{color:var(--bad);font-weight:700}
+.msg{font-size:13.5px;padding:8px 12px;border-radius:9px;margin-top:8px}
+.msg.ok{background:var(--acc-soft);color:#087f5b;font-weight:600}
+.msg.ng{background:var(--bad-soft);color:#c92a2a;font-weight:600}
+.msg.wn{background:var(--warn-soft);color:#8a6100}
+.dq{border:1.5px solid #e5dbff;border-radius:12px;padding:12px 14px;margin-top:10px;background:#fcfbff}
+.dq .qq{font-weight:700;color:#5f3dc4;margin-bottom:6px}
+.preview{border:1px solid var(--line);border-radius:10px;padding:34px 40px;background:#fff;font-family:"HCR Batang","Batang",serif;font-size:14px;max-height:640px;overflow:auto}
+.preview .pt{text-align:center;font-size:21px;font-weight:800;margin:4px 0 14px}
+.preview .ph{font-weight:800;font-size:15px;border-top:2.5px solid #333;border-bottom:1px solid #999;padding:4px 2px;margin:18px 0 8px;font-family:Pretendard,sans-serif}
+.preview .pp{margin:3px 0 3px 10px;text-align:justify}
+.preview .ps{font-weight:700;margin:10px 0 4px}
+.preview table{border-collapse:collapse;width:100%;margin:6px 0;font-size:13px}
+.preview td{border:1px solid #666;padding:5px 7px;text-align:center}
+.preview td.h{background:#daeef3;font-weight:700}
+.preview td.l{text-align:left}
+.rsec{margin-top:6px}
+.small{font-size:12.5px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,20,40,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#212529;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+.spin{width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.counter{font-size:12px;color:var(--sub);text-align:right;margin-top:2px}
+.pill{display:inline-block;background:#f1f3f5;border-radius:20px;padding:2px 10px;font-size:12px;color:var(--sub);margin-right:4px}
+.check-list{display:grid;gap:6px;margin-top:10px}
+.check-list div{font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo">📐 수행평가 심화탐구 보고서 도우미<small>함수의 극한·연속 / 도함수와 그래프 개형 — 단계별 탐구 → 한글(HWPX) 보고서</small></div>
+    <div class="hspace"></div>
+    <span class="badge" id="who">학생 정보 미입력</span>
+    <button class="hbtn" onclick="exportJSON()" title="진행상황을 파일로 저장">💾 저장</button>
+    <button class="hbtn" onclick="document.getElementById('fileIn').click()" title="저장한 진행상황 불러오기">📂 불러오기</button>
+    <button class="hbtn" onclick="openSettings()" title="교사 설정">⚙️</button>
+    <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importJSON(event)">
+  </div>
+</header>
+
+<main>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+</main>
+
+<div class="modal-bg" id="setBg">
+  <div class="modal">
+    <h2>⚙️ 교사 설정</h2>
+    <div id="pinArea">
+      <p class="lead">교사용 비밀번호를 입력하세요.</p>
+      <input type="text" id="pinIn" placeholder="비밀번호" autocomplete="off">
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn b-ghost" onclick="closeSettings()">닫기</button>
+        <button class="btn b-pri" onclick="checkPin()">확인</button>
+      </div>
+    </div>
+    <div id="setArea" style="display:none">
+      <label class="f">Claude API 키</label>
+      <input type="text" id="setKey" placeholder="sk-ant-..." autocomplete="off" class="mono">
+      <p class="small">이 브라우저에만 저장됩니다. 배포용으로는 HTML 파일 상단 CONFIG.API_KEY에 미리 넣어둘 수도 있습니다.</p>
+      <label class="f">모델</label>
+      <input type="text" id="setModel" class="mono">
+      <p class="small">예: claude-sonnet-5-5 (기본), claude-haiku-5-5 (빠르고 저렴), claude-opus-5-5</p>
+      <label class="f">수업반 목록 <span class="hint">쉼표로 구분</span></label>
+      <input type="text" id="setClasses">
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+        <button class="btn b-ghost" onclick="testApi()">🔌 API 연결 테스트</button>
+        <span style="display:flex;gap:8px">
+          <button class="btn b-ghost" onclick="closeSettings()">닫기</button>
+          <button class="btn b-pri" onclick="saveSettings()">저장</button>
+        </span>
+      </div>
+      <div id="apiTest"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   교사 설정 — 학생에게 배포하기 전에 여기를 채워두면 편리합니다.
+   ============================================================ */
+const CONFIG = {
+  API_KEY: '',                       // 예: 'sk-ant-...' (비워두면 ⚙️ 설정에서 입력)
+  MODEL: 'claude-sonnet-5-5',
+  CLASSES: ['2-1','2-2','2-3','2-4','2-5','2-6','2-7','2-8','2-9','2-10'],
+  TEACHER_PIN: '1234',               // ⚙️ 설정 화면 비밀번호
+  SCHOOL: '완산고등학교'
+};
+</script>
+
+<script>
+/* ===== HWPX 생성기 (외부 라이브러리 없이 브라우저에서 동작) ===== */
+const HwpxBuilder = (() => {
+  let TPL = null;
+  function setTemplate(t) { TPL = t; }
+
+  const esc = s => String(s == null ? '' : s)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  let pid = 1000000002, tid = 1900000001;
+  const nextP = () => pid++;
+  const nextT = () => tid++;
+
+  function para(text, paraPr = 0, charPr = 0) {
+    const t = String(text == null ? '' : text);
+    const inner = t.length ? `<hp:t>${esc(t)}</hp:t>` : '<hp:t/>';
+    return `<hp:p id="${nextP()}" paraPrIDRef="${paraPr}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${charPr}">${inner}</hp:run></hp:p>`;
+  }
+  // 여러 줄 텍스트 → 줄마다 문단
+  function paras(text, paraPr = 0, charPr = 0) {
+    const lines = String(text || '').replace(/\r/g, '').split('\n').map(s => s.trimEnd());
+    const out = [];
+    lines.forEach(l => { if (l.trim() === '') { if (out.length && out[out.length - 1] !== null) out.push(null); } else out.push(l); });
+    while (out.length && out[out.length - 1] === null) out.pop();
+    return out.map(l => l === null ? para('', paraPr, charPr) : para(l, paraPr, charPr)).join('');
+  }
+
+  /* table: { widths:[...], rows:[[{text, header, colSpan, align}]] } */
+  function table(tb) {
+    const widths = tb.widths;
+    const colCnt = widths.length;
+    const rowH = 2000;
+    let trs = '';
+    tb.rows.forEach((row, r) => {
+      let c = 0, tcs = '';
+      row.forEach(cell => {
+        const span = cell.colSpan || 1;
+        let w = 0; for (let k = c; k < c + span; k++) w += widths[k];
+        const bf = cell.header ? 4 : 3;
+        const cp = cell.header ? 9 : 0;
+        const pp = cell.align === 'left' ? 22 : 21;
+        const lines = String(cell.text == null ? '' : cell.text).split('\n');
+        const ps = lines.map(l => para(l, pp, cp)).join('');
+        tcs += `<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="1" borderFillIDRef="${bf}">` +
+          `<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${ps}</hp:subList>` +
+          `<hp:cellAddr colAddr="${c}" rowAddr="${r}"/><hp:cellSpan colSpan="${span}" rowSpan="1"/>` +
+          `<hp:cellSz width="${w}" height="${rowH}"/><hp:cellMargin left="510" right="510" top="283" bottom="283"/></hp:tc>`;
+        c += span;
+      });
+      trs += `<hp:tr>${tcs}</hp:tr>`;
+    });
+    const totalW = widths.reduce((a, b) => a + b, 0);
+    const tbl = `<hp:tbl id="${nextT()}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="${tb.rows.length}" colCnt="${colCnt}" cellSpacing="0" borderFillIDRef="3" noAdjust="0">` +
+      `<hp:sz width="${totalW}" widthRelTo="ABSOLUTE" height="${rowH * tb.rows.length}" heightRelTo="ABSOLUTE" protect="0"/>` +
+      `<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>` +
+      `<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="510" right="510" top="141" bottom="141"/>` +
+      trs + `</hp:tbl>`;
+    return `<hp:p id="${nextP()}" paraPrIDRef="21" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0">${tbl}</hp:run><hp:run charPrIDRef="0"><hp:t/></hp:run></hp:p>`;
+  }
+
+  /* blocks: {type:'title'|'subtitle'|'heading'|'sub'|'para'|'blank'|'table'|'right', ...} */
+  function buildSection(blocks) {
+    pid = 1000000002; tid = 1900000001;
+    let body = '';
+    blocks.forEach(b => {
+      switch (b.type) {
+        case 'title': body += para(b.text, 20, 7); break;
+        case 'subtitle': body += para(b.text, 20, 0); break;
+        case 'heading': body += para(b.text, 27, 13); break;
+        case 'sub': body += para(b.text, 0, 9); break;
+        case 'para': body += paras(b.text, 24, 0); break;
+        case 'right': body += para(b.text, 23, 0); break;
+        case 'blank': body += para('', 0, 0); break;
+        case 'table': body += table(b); break;
+      }
+    });
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>${TPL.root}${TPL.first}${body}</hs:sec>`;
+  }
+
+  /* ---- 최소 ZIP 작성기 (STORE) ---- */
+  const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    const enc = new TextEncoder();
+    const d = new Date();
+    const dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (Math.floor(d.getSeconds() / 2));
+    const dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const chunks = [], central = []; let offset = 0;
+    files.forEach(f => {
+      const name = enc.encode(f.name);
+      const data = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+      const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true); lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+      ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    const cSize = central.reduce((a, b) => a + b.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cSize, true); end.setUint32(16, offset, true);
+    const all = [...chunks, ...central, new Uint8Array(end.buffer)];
+    const total = all.reduce((a, b) => a + b.length, 0);
+    const out = new Uint8Array(total); let p = 0; all.forEach(a => { out.set(a, p); p += a.length; });
+    return out;
+  }
+
+  function b64ToU8(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+  function build(blocks, meta = {}) {
+    const section = buildSection(blocks);
+    const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    const hpf = TPL.hpf
+      .replace('<opf:title/>', `<opf:title>${esc(meta.title || '')}</opf:title>`)
+      .replace('name="creator" content="text"', `name="creator" content="${esc(meta.creator || '')}"`)
+      .replace('name="CreatedDate" content="text"', `name="CreatedDate" content="${now}"`)
+      .replace('name="ModifiedDate" content="text"', `name="ModifiedDate" content="${now}"`);
+    const prv = blocks.filter(b => b.type !== 'table').map(b => b.text || '').join('\n').slice(0, 1000);
+    return zip([
+      { name: 'mimetype', data: 'application/hwp+zip' },
+      { name: 'version.xml', data: TPL.version },
+      { name: 'Contents/header.xml', data: TPL.header },
+      { name: 'Contents/section0.xml', data: section },
+      { name: 'Preview/PrvText.txt', data: prv },
+      { name: 'settings.xml', data: TPL.settings },
+      { name: 'Preview/PrvImage.png', data: b64ToU8(TPL.prvimg) },
+      { name: 'META-INF/container.rdf', data: TPL.rdf },
+      { name: 'Contents/content.hpf', data: hpf },
+      { name: 'META-INF/container.xml', data: TPL.container },
+      { name: 'META-INF/manifest.xml', data: TPL.manifest },
+    ]);
+  }
+  return { setTemplate, build, buildSection };
+})();
+
+
+</script>
+<script>
+HwpxBuilder.setTemplate({"root": "<hs:sec xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\">", "first": "<hp:p id=\"1000000001\" paraPrIDRef=\"0\" styleIDRef=\"0\" pageBreak=\"0\" columnBreak=\"0\" merged=\"0\"><hp:run charPrIDRef=\"0\"><hp:secPr id=\"\" textDirection=\"HORIZONTAL\" spaceColumns=\"1134\" tabStop=\"8000\" tabStopVal=\"4000\" tabStopUnit=\"HWPUNIT\" outlineShapeIDRef=\"1\" memoShapeIDRef=\"0\" textVerticalWidthHead=\"0\" masterPageCnt=\"0\"><hp:grid lineGrid=\"0\" charGrid=\"0\" wonggojiFormat=\"0\"/><hp:startNum pageStartsOn=\"BOTH\" page=\"0\" pic=\"0\" tbl=\"0\" equation=\"0\"/><hp:visibility hideFirstHeader=\"0\" hideFirstFooter=\"0\" hideFirstMasterPage=\"0\" border=\"SHOW_ALL\" fill=\"SHOW_ALL\" hideFirstPageNum=\"0\" hideFirstEmptyLine=\"0\" showLineNumber=\"0\"/><hp:lineNumberShape restartType=\"0\" countBy=\"0\" distance=\"0\" startNumber=\"0\"/><hp:pagePr landscape=\"WIDELY\" width=\"59528\" height=\"84186\" gutterType=\"LEFT_ONLY\"><hp:margin header=\"4252\" footer=\"4252\" gutter=\"0\" left=\"8504\" right=\"8504\" top=\"5668\" bottom=\"4252\"/><\/hp:pagePr><hp:footNotePr><hp:autoNumFormat type=\"DIGIT\" userChar=\"\" prefixChar=\"\" suffixChar=\")\" supscript=\"0\"/><hp:noteLine length=\"-1\" type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hp:noteSpacing betweenNotes=\"283\" belowLine=\"567\" aboveLine=\"850\"/><hp:numbering type=\"CONTINUOUS\" newNum=\"1\"/><hp:placement place=\"EACH_COLUMN\" beneathText=\"0\"/><\/hp:footNotePr><hp:endNotePr><hp:autoNumFormat type=\"DIGIT\" userChar=\"\" prefixChar=\"\" suffixChar=\")\" supscript=\"0\"/><hp:noteLine length=\"14692344\" type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hp:noteSpacing betweenNotes=\"0\" belowLine=\"567\" aboveLine=\"850\"/><hp:numbering type=\"CONTINUOUS\" newNum=\"1\"/><hp:placement place=\"END_OF_DOCUMENT\" beneathText=\"0\"/><\/hp:endNotePr><hp:pageBorderFill type=\"BOTH\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><hp:pageBorderFill type=\"EVEN\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><hp:pageBorderFill type=\"ODD\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><\/hp:secPr><hp:ctrl><hp:colPr id=\"\" type=\"NEWSPAPER\" layout=\"LEFT\" colCount=\"1\" sameSz=\"1\" sameGap=\"0\"/><\/hp:ctrl><\/hp:run><hp:run charPrIDRef=\"0\"><hp:t/><\/hp:run><\/hp:p>", "header": "<?xml version='1.0' encoding='UTF-8'?>\n<hh:head xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\" version=\"1.5\" secCnt=\"1\">\n  <hh:beginNum page=\"1\" footnote=\"1\" endnote=\"1\" pic=\"1\" tbl=\"1\" equation=\"1\"/>\n  <hh:refList>\n    <hh:fontfaces itemCnt=\"7\">\n      <hh:fontface lang=\"HANGUL\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"LATIN\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"HANJA\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"JAPANESE\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"OTHER\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"SYMBOL\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n      <hh:fontface lang=\"USER\" fontCnt=\"2\">\n        <hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n        <hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\">\n          <hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/>\n        <\/hh:font>\n      <\/hh:fontface>\n    <\/hh:fontfaces>\n    <hh:borderFills itemCnt=\"6\">\n      <hh:borderFill id=\"1\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/>\n      <\/hh:borderFill>\n      <hh:borderFill id=\"2\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hc:fillBrush>\n          <hc:winBrush faceColor=\"none\" hatchColor=\"#999999\" alpha=\"0\"/>\n        <\/hc:fillBrush>\n      <\/hh:borderFill>\n      <hh:borderFill id=\"3\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n      <\/hh:borderFill>\n      <hh:borderFill id=\"4\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hc:fillBrush>\n          <hc:winBrush faceColor=\"#DAEEF3\" hatchColor=\"#999999\" alpha=\"0\"/>\n        <\/hc:fillBrush>\n      <\/hh:borderFill>\n      <hh:borderFill id=\"5\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"SOLID\" width=\"0.4 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/>\n      <\/hh:borderFill>\n      <hh:borderFill id=\"6\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\">\n        <hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/>\n        <hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:topBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hh:diagonal type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/>\n        <hc:fillBrush>\n          <hc:winBrush faceColor=\"#D9D9D9\" hatchColor=\"#999999\" alpha=\"0\"/>\n        <\/hc:fillBrush>\n      <\/hh:borderFill>\n    <\/hh:borderFills>\n    <hh:charProperties itemCnt=\"16\">\n      <hh:charPr id=\"0\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"1\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"2\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"3\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"4\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"-5\" latin=\"-5\" hanja=\"-5\" japanese=\"-5\" other=\"-5\" symbol=\"-5\" user=\"-5\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"5\" height=\"1600\" textColor=\"#2E74B5\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"6\" height=\"1100\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"7\" height=\"2000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"8\" height=\"1400\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"9\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"10\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"BOTTOM\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"11\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"12\" height=\"1600\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"13\" height=\"1200\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"15\" height=\"2400\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"BOTTOM\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n      <hh:charPr id=\"14\" height=\"2600\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\">\n        <hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/>\n        <hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/>\n        <hh:bold/>\n        <hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/>\n        <hh:strikeout shape=\"NONE\" color=\"#000000\"/>\n        <hh:outline type=\"NONE\"/>\n        <hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/>\n      <\/hh:charPr>\n    <\/hh:charProperties>\n    <hh:tabProperties itemCnt=\"3\">\n      <hh:tabPr id=\"0\" autoTabLeft=\"0\" autoTabRight=\"0\"/>\n      <hh:tabPr id=\"1\" autoTabLeft=\"1\" autoTabRight=\"0\"/>\n      <hh:tabPr id=\"2\" autoTabLeft=\"0\" autoTabRight=\"1\"/>\n    <\/hh:tabProperties>\n    <hh:numberings itemCnt=\"1\">\n      <hh:numbering id=\"1\" start=\"0\">\n        <hh:paraHead start=\"1\" level=\"1\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">^1.<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"2\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">^2.<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"3\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">^3)<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"4\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">^4)<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"5\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">(^5)<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"6\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">(^6)<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"7\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"CIRCLED_DIGIT\" charPrIDRef=\"4294967295\" checkable=\"1\">^7<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"8\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"CIRCLED_HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"1\">^8<\/hh:paraHead>\n        <hh:paraHead start=\"1\" level=\"9\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_JAMO\" charPrIDRef=\"4294967295\" checkable=\"0\"/>\n        <hh:paraHead start=\"1\" level=\"10\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"ROMAN_SMALL\" charPrIDRef=\"4294967295\" checkable=\"1\"/>\n      <\/hh:numbering>\n    <\/hh:numberings>\n    <hh:paraProperties itemCnt=\"28\">\n      <hh:paraPr id=\"0\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"1\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1500\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"3000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"2\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"2000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"3\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"1\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"2000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"4000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"4\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"2\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"3000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"6000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"5\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"3\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"4000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"8000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"6\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"4\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"5000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"10000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"7\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"5\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"6000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"12000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"8\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"6\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"7000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"14000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"9\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"10\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"-1310\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"-2620\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"11\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"12\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"1200\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"300\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"2400\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"600\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"13\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"700\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"1400\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"14\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1100\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"700\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"2200\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"1400\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"15\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"2200\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"700\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"4400\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"1400\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"16\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\">\n            <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"8\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"9000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"18000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"17\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\">\n            <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"9\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"10000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"20000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"18\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\">\n            <hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"7\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"8000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"16000\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"19\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"800\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"1600\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"20\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"CENTER\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"21\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"CENTER\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"22\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"23\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"RIGHT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"24\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"600\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1200\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"25\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1200\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"2400\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"26\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"1800\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"3600\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"0\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n      <hh:paraPr id=\"27\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\">\n        <hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/>\n        <hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/>\n        <hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/>\n        <hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/>\n        <hp:switch>\n          <hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\">\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"400\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"200\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:case>\n          <hp:default>\n            <hh:margin>\n              <hc:intent value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:left value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:right value=\"0\" unit=\"HWPUNIT\"/>\n              <hc:prev value=\"800\" unit=\"HWPUNIT\"/>\n              <hc:next value=\"400\" unit=\"HWPUNIT\"/>\n            <\/hh:margin>\n            <hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/>\n          <\/hp:default>\n        <\/hp:switch>\n        <hh:border borderFillIDRef=\"5\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"100\" offsetBottom=\"100\" connect=\"0\" ignoreMargin=\"0\"/>\n      <\/hh:paraPr>\n    <\/hh:paraProperties>\n    <hh:styles itemCnt=\"23\">\n      <hh:style id=\"0\" type=\"PARA\" name=\"바탕글\" engName=\"Normal\" paraPrIDRef=\"0\" charPrIDRef=\"0\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"1\" type=\"PARA\" name=\"본문\" engName=\"Body\" paraPrIDRef=\"1\" charPrIDRef=\"0\" nextStyleIDRef=\"1\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"2\" type=\"PARA\" name=\"개요 1\" engName=\"Outline 1\" paraPrIDRef=\"2\" charPrIDRef=\"0\" nextStyleIDRef=\"2\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"3\" type=\"PARA\" name=\"개요 2\" engName=\"Outline 2\" paraPrIDRef=\"3\" charPrIDRef=\"0\" nextStyleIDRef=\"3\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"4\" type=\"PARA\" name=\"개요 3\" engName=\"Outline 3\" paraPrIDRef=\"4\" charPrIDRef=\"0\" nextStyleIDRef=\"4\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"5\" type=\"PARA\" name=\"개요 4\" engName=\"Outline 4\" paraPrIDRef=\"5\" charPrIDRef=\"0\" nextStyleIDRef=\"5\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"6\" type=\"PARA\" name=\"개요 5\" engName=\"Outline 5\" paraPrIDRef=\"6\" charPrIDRef=\"0\" nextStyleIDRef=\"6\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"7\" type=\"PARA\" name=\"개요 6\" engName=\"Outline 6\" paraPrIDRef=\"7\" charPrIDRef=\"0\" nextStyleIDRef=\"7\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"8\" type=\"PARA\" name=\"개요 7\" engName=\"Outline 7\" paraPrIDRef=\"8\" charPrIDRef=\"0\" nextStyleIDRef=\"8\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"9\" type=\"PARA\" name=\"개요 8\" engName=\"Outline 8\" paraPrIDRef=\"18\" charPrIDRef=\"0\" nextStyleIDRef=\"9\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"10\" type=\"PARA\" name=\"개요 9\" engName=\"Outline 9\" paraPrIDRef=\"16\" charPrIDRef=\"0\" nextStyleIDRef=\"10\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"11\" type=\"PARA\" name=\"개요 10\" engName=\"Outline 10\" paraPrIDRef=\"17\" charPrIDRef=\"0\" nextStyleIDRef=\"11\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"12\" type=\"CHAR\" name=\"쪽 번호\" engName=\"Page Number\" paraPrIDRef=\"0\" charPrIDRef=\"1\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"13\" type=\"CHAR\" name=\"줄 번호\" engName=\"Line Number\" paraPrIDRef=\"0\" charPrIDRef=\"0\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"14\" type=\"PARA\" name=\"머리말\" engName=\"Header\" paraPrIDRef=\"9\" charPrIDRef=\"2\" nextStyleIDRef=\"14\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"15\" type=\"PARA\" name=\"각주\" engName=\"Footnote\" paraPrIDRef=\"10\" charPrIDRef=\"3\" nextStyleIDRef=\"15\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"16\" type=\"PARA\" name=\"미주\" engName=\"Endnote\" paraPrIDRef=\"10\" charPrIDRef=\"3\" nextStyleIDRef=\"16\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"17\" type=\"PARA\" name=\"메모\" engName=\"Memo\" paraPrIDRef=\"11\" charPrIDRef=\"4\" nextStyleIDRef=\"17\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"18\" type=\"PARA\" name=\"차례 제목\" engName=\"TOC Heading\" paraPrIDRef=\"12\" charPrIDRef=\"5\" nextStyleIDRef=\"18\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"19\" type=\"PARA\" name=\"차례 1\" engName=\"TOC 1\" paraPrIDRef=\"13\" charPrIDRef=\"6\" nextStyleIDRef=\"19\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"20\" type=\"PARA\" name=\"차례 2\" engName=\"TOC 2\" paraPrIDRef=\"14\" charPrIDRef=\"6\" nextStyleIDRef=\"20\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"21\" type=\"PARA\" name=\"차례 3\" engName=\"TOC 3\" paraPrIDRef=\"15\" charPrIDRef=\"6\" nextStyleIDRef=\"21\" langID=\"1042\" lockForm=\"0\"/>\n      <hh:style id=\"22\" type=\"PARA\" name=\"캡션\" engName=\"Caption\" paraPrIDRef=\"19\" charPrIDRef=\"0\" nextStyleIDRef=\"22\" langID=\"1042\" lockForm=\"0\"/>\n    <\/hh:styles>\n  <\/hh:refList>\n  <hh:compatibleDocument targetProgram=\"HWP201X\">\n    <hh:layoutCompatibility/>\n  <\/hh:compatibleDocument>\n  <hh:docOption>\n    <hh:linkinfo path=\"\" pageInherit=\"0\" footnoteInherit=\"0\"/>\n  <\/hh:docOption>\n  <hh:metaTag>{\"name\":\"\"}<\/hh:metaTag>\n  <hh:trackchageConfig flags=\"56\"/>\n<\/hh:head>\n", "version": "<?xml version='1.0' encoding='UTF-8'?>\n<hv:HCFVersion xmlns:hv=\"http://www.hancom.co.kr/hwpml/2011/version\" tagetApplication=\"WORDPROCESSOR\" major=\"5\" minor=\"1\" micro=\"1\" buildNumber=\"0\" os=\"1\" xmlVersion=\"1.5\" application=\"Hancom Office Hangul\" appVersion=\"13, 0, 0, 1408 WIN32LEWindows_10\"/>\n", "settings": "<?xml version='1.0' encoding='UTF-8'?>\n<ha:HWPApplicationSetting xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\">\n  <ha:CaretPosition listIDRef=\"0\" paraIDRef=\"0\" pos=\"16\"/>\n<\/ha:HWPApplicationSetting>\n", "container": "<?xml version='1.0' encoding='UTF-8'?>\n<ocf:container xmlns:ocf=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\">\n  <ocf:rootfiles>\n    <ocf:rootfile full-path=\"Contents/content.hpf\" media-type=\"application/hwpml-package+xml\"/>\n    <ocf:rootfile full-path=\"Preview/PrvText.txt\" media-type=\"text/plain\"/>\n    <ocf:rootfile full-path=\"META-INF/container.rdf\" media-type=\"application/rdf+xml\"/>\n  <\/ocf:rootfiles>\n<\/ocf:container>\n", "manifest": "<?xml version='1.0' encoding='UTF-8'?>\n<odf:manifest xmlns:odf=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\"/>\n", "rdf": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"\"><ns0:hasPart xmlns:ns0=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#\" rdf:resource=\"Contents/header.xml\"/><\/rdf:Description><rdf:Description rdf:about=\"Contents/header.xml\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#HeaderFile\"/><\/rdf:Description><rdf:Description rdf:about=\"\"><ns0:hasPart xmlns:ns0=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#\" rdf:resource=\"Contents/section0.xml\"/><\/rdf:Description><rdf:Description rdf:about=\"Contents/section0.xml\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#SectionFile\"/><\/rdf:Description><rdf:Description rdf:about=\"\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#Document\"/><\/rdf:Description><\/rdf:RDF>", "hpf": "<?xml version='1.0' encoding='UTF-8'?>\n<opf:package xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\" version=\"\" unique-identifier=\"\" id=\"\">\n  <opf:metadata>\n    <opf:title/>\n    <opf:language>ko<\/opf:language>\n    <opf:meta name=\"creator\" content=\"text\"/>\n    <opf:meta name=\"subject\" content=\"text\"/>\n    <opf:meta name=\"description\" content=\"text\"/>\n    <opf:meta name=\"lastsaveby\" content=\"text\"/>\n    <opf:meta name=\"CreatedDate\" content=\"text\"/>\n    <opf:meta name=\"ModifiedDate\" content=\"text\"/>\n    <opf:meta name=\"date\" content=\"text\"/>\n    <opf:meta name=\"keyword\" content=\"text\"/>\n  <\/opf:metadata>\n  <opf:manifest>\n    <opf:item id=\"header\" href=\"Contents/header.xml\" media-type=\"application/xml\"/>\n    <opf:item id=\"section0\" href=\"Contents/section0.xml\" media-type=\"application/xml\"/>\n    <opf:item id=\"settings\" href=\"settings.xml\" media-type=\"application/xml\"/>\n  <\/opf:manifest>\n  <opf:spine>\n    <opf:itemref idref=\"header\" linear=\"yes\"/>\n    <opf:itemref idref=\"section0\" linear=\"yes\"/>\n  <\/opf:spine>\n<\/opf:package>\n", "prvimg": "iVBORw0KGgoAAAANSUhEUgAAAtQAAAQACAIAAABOMFmkAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAHYcAAB2HAY/l8WUAABEaSURBVHhe7dahAQAwDICw/v906+eHSiQXMAsAEJo3AAD8ZD4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABS5gMASJkPACBlPgCAlPkAAFLmAwBImQ8AIGU+AICU+QAAUuYDAEiZDwAgZT4AgJT5AABSB/d3CzH9WllmAAAAAElFTkSuQmCC"});
+</script>
+
+<script>
+/* ===================== 주제 정의 ===================== */
+const TOPICS = {
+  '1': {
+    short: '극한과 연속 — 극한값이 없는 불연속',
+    full: '주어진 불연속 함수를 분석하고 이와 유사한 실생활에서 나타나는 극한값이 없는 불연속인 사례를 함수로 구성하고 이를 분석하여 극한값과 연속의 의미를 이해하고 실생활 사례를 수학적 언어로 설명하기',
+    concepts: '좌극한, 우극한, 극한값의 존재 조건(좌극한=우극한), 함숫값, 연속의 정의(극한값=함숫값), 불연속점, 구간별로 정의된 함수',
+    examples: ['주차요금(30분 단위 요금)', '택배요금(무게 구간별)', '택시 기본요금과 거리 요금', '전기요금 누진 구간의 단가', '우편요금', '놀이공원 연령별 입장료'],
+    reportName: '극한과 연속 심화탐구 보고서'
+  },
+  '2': {
+    short: '도함수와 그래프 개형 — 원시함수와의 관계',
+    full: '주어진 함수식을 분석하고 도함수의 부호를 이용하여 다항함수의 그래프 개형을 추론하며 도함수와 원시 함수의 관계에 대해 이해하고 실생활 사례를 찾아 도식화 하고 설명하기',
+    concepts: '도함수, 증가와 감소, 극대·극소, 증감표, 다항함수 그래프 개형, 원시함수(부정적분)와 적분상수 C, 미분과 적분의 관계',
+    examples: ['위치–속도–가속도', '총비용–한계비용', '물탱크의 물의 양–유입 속도', '롤러코스터 높이–높이 변화율', '인구–인구 증가율', '누적 강수량–시간당 강수량'],
+    reportName: '도함수와 그래프 개형 심화탐구 보고서'
+  }
+};
+
+const STEPS = [
+  { id: 'info', n: 'STEP 1', t: '기본 정보' },
+  { id: 'review', n: 'STEP 2', t: '수행평가 돌아보기' },
+  { id: 'question', n: 'STEP 3', t: '심화 탐구 질문' },
+  { id: 'model', n: 'STEP 4', t: '수학적 모델링' },
+  { id: 'analysis', n: 'STEP 5', t: '분석과 해석' },
+  { id: 'conclusion', n: 'STEP 6', t: '결론과 성찰' },
+  { id: 'report', n: 'STEP 7', t: '보고서 완성' }
+];
+
+/* ===================== 상태 ===================== */
+const STORE_KEY = 'deepInquiryReport_v1';
+const SET_KEY = 'deepInquiryReport_settings_v1';
+function blankState() {
+  return {
+    step: 0, maxStep: 0,
+    info: { cls: '', sid: '', name: '', topic: '' },
+    review: { summary: '', concept: '', wonder: '', fb: '' },
+    question: { suggestions: [], question: '', motive: '', method: '', fb: '' },
+    m1: { caseDesc: '', xMeaning: '', yMeaning: '', xmin: '0', xmax: '10',
+          pieces: [{ expr: '', from: '', to: '', fromIn: true, toIn: false }, { expr: '', from: '', to: '', fromIn: true, toIn: false }],
+          explain: '', fb: '' },
+    m2: { caseDesc: '', fexpr: '', dfexpr: '', xmin: '-3', xmax: '4', cShift: '0',
+          qPrim: '', qDeriv: '', qVar: '', diagram: '', explain: '', fb: '' },
+    analysis: { a1: '', a2: '', a3: '', deepQs: [], deepAs: [], fb: '' },
+    conclusion: { conclusion: '', learned: '', next: '', refs: '', fb: '' },
+    report: null
+  };
+}
+let S = blankState();
+function loadState() {
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) S = Object.assign(blankState(), JSON.parse(raw)); } catch (e) {}
+}
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }, 300);
+}
+function getSettings() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(SET_KEY) || '{}'); } catch (e) {}
+  return {
+    key: s.key || CONFIG.API_KEY || '',
+    model: s.model || CONFIG.MODEL,
+    classes: (s.classes && s.classes.length) ? s.classes : CONFIG.CLASSES
+  };
+}
+
+/* ===================== 유틸 ===================== */
+const $ = id => document.getElementById(id);
+const escH = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+function getPath(o, p) { return p.split('.').reduce((a, k) => a == null ? a : a[k], o); }
+function setPath(o, p, v) { const ks = p.split('.'); let a = o; for (let i = 0; i < ks.length - 1; i++) a = a[ks[i]]; a[ks[ks.length - 1]] = v; }
+function md(s) {
+  // 아주 간단한 마크다운 렌더러
+  const lines = escH(s).split('\n'); let html = '', inList = false;
+  lines.forEach(l => {
+    let t = l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    if (/^\s*([-•*]|\d+[.)])\s+/.test(t)) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += '<li>' + t.replace(/^\s*([-•*]|\d+[.)])\s+/, '') + '</li>';
+    } else {
+      if (inList) { html += '</ul>'; inList = false; }
+      if (/^#{1,4}\s/.test(t)) html += '<p><b>' + t.replace(/^#+\s/, '') + '</b></p>';
+      else if (t.trim()) html += '<p>' + t + '</p>';
+    }
+  });
+  if (inList) html += '</ul>';
+  return html;
+}
+function pretty(expr) {
+  return String(expr || '').replace(/\*\*/g, '^').replace(/\^2(?![0-9])/g, '²').replace(/\^3(?![0-9])/g, '³').replace(/\^4(?![0-9])/g, '⁴')
+    .replace(/\*/g, '·').replace(/sqrt/g, '√').replace(/<=/g, '≤').replace(/>=/g, '≥');
+}
+function fmt(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '없음';
+  if (!isFinite(v)) return v > 0 ? '∞' : '-∞';
+  if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
+  const r = Math.round(v * 1000) / 1000;
+  return String(r);
+}
+
+/* ===================== 수식 해석기 (eval 미사용) ===================== */
+const FUNCS = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
+  ln: Math.log, log: Math.log10, floor: Math.floor, ceil: Math.ceil, round: Math.round };
+const CONSTS = { pi: Math.PI, e: Math.E };
+function compileExpr(src) {
+  let s = String(src || '').trim();
+  if (!s) throw new Error('식이 비어 있습니다');
+  s = s.replace(/\s+/g, '').replace(/×/g, '*').replace(/·/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4').replace(/\*\*/g, '^').replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+       .replace(/\[/g, '(').replace(/\]/g, ')');
+  const names = [...Object.keys(FUNCS), ...Object.keys(CONSTS), 'x'].sort((a, b) => b.length - a.length);
+  const tk = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; tk.push({ t: 'n', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+    if (/[a-zA-Z]/.test(c)) {
+      const low = s.slice(i).toLowerCase(); const nm = names.find(n => low.startsWith(n));
+      if (!nm) throw new Error(`'${s.slice(i, i + 4)}…'을(를) 해석할 수 없습니다 (변수는 x만 사용)`);
+      if (FUNCS[nm]) tk.push({ t: 'f', v: nm }); else if (nm === 'x') tk.push({ t: 'x' }); else tk.push({ t: 'n', v: CONSTS[nm] });
+      i += nm.length; continue;
+    }
+    if ('+-*/^(),'.includes(c)) { tk.push({ t: c }); i++; continue; }
+    throw new Error(`'${c}' 기호는 사용할 수 없습니다`);
+  }
+  // 암묵적 곱셈 삽입 (2x, x(x-1), )( 등)
+  const T = [];
+  tk.forEach((k, idx) => {
+    const p = T[T.length - 1];
+    if (p && (p.t === 'n' || p.t === 'x' || p.t === ')') && (k.t === 'n' || k.t === 'x' || k.t === 'f' || k.t === '(')) T.push({ t: '*' });
+    T.push(k);
+  });
+  let pos = 0;
+  const peek = () => T[pos], eat = t => { if (!T[pos] || T[pos].t !== t) throw new Error(`'${t}'가 필요합니다`); return T[pos++]; };
+  function expr() { let a = term(); while (peek() && (peek().t === '+' || peek().t === '-')) { const op = T[pos++].t; const b = term(); const L = a; a = op === '+' ? x => L(x) + b(x) : x => L(x) - b(x); } return a; }
+  function term() { let a = unary(); while (peek() && (peek().t === '*' || peek().t === '/')) { const op = T[pos++].t; const b = unary(); const L = a; a = op === '*' ? x => L(x) * b(x) : x => L(x) / b(x); } return a; }
+  function unary() { if (peek() && peek().t === '-') { pos++; const a = unary(); return x => -a(x); } if (peek() && peek().t === '+') { pos++; return unary(); } return power(); }
+  function power() { const b = primary(); if (peek() && peek().t === '^') { pos++; const e = unary(); return x => Math.pow(b(x), e(x)); } return b; }
+  function primary() {
+    const k = peek(); if (!k) throw new Error('식이 끝나지 않았습니다');
+    if (k.t === 'n') { pos++; const v = k.v; return () => v; }
+    if (k.t === 'x') { pos++; return x => x; }
+    if (k.t === 'f') { pos++; eat('('); const a = expr(); eat(')'); const f = FUNCS[k.v]; return x => f(a(x)); }
+    if (k.t === '(') { pos++; const a = expr(); eat(')'); return a; }
+    throw new Error(`'${k.t}' 위치가 올바르지 않습니다`);
+  }
+  const f = expr();
+  if (pos < T.length) throw new Error('식의 형식이 올바르지 않습니다');
+  return f;
+}
+function tryCompile(src) { try { return { f: compileExpr(src) }; } catch (e) { return { err: e.message }; } }
+const parseNum = s => { const t = String(s ?? '').trim(); if (t === '') return null; const r = tryCompile(t); if (r.err) return NaN; return r.f(0); };
+
+/* ===================== 그래프 ===================== */
+const COLORS = ['#3b5bdb', '#e8590c', '#0ca678', '#ae3ec9', '#f59f00', '#1098ad', '#d6336c'];
+function drawGraph(canvas, opt) {
+  // opt: {xmin,xmax, series:[{f, from, to, fromIn, toIn, color, dash, label, dots}], points:[{x,y,color,label}]}
+  const dpr = window.devicePixelRatio || 1, W = 760, H = 440;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const pad = 38; let { xmin, xmax } = opt;
+  if (!(xmax > xmin)) { xmin = -5; xmax = 5; }
+  // y 범위
+  let ys = [];
+  opt.series.forEach(s => { const a = Math.max(xmin, s.from ?? -Infinity), b = Math.min(xmax, s.to ?? Infinity); if (!(b > a)) return;
+    for (let k = 0; k <= 300; k++) { const y = s.f(a + (b - a) * k / 300); if (isFinite(y)) ys.push(y); } });
+  (opt.points || []).forEach(p => isFinite(p.y) && ys.push(p.y));
+  ys.sort((a, b) => a - b);
+  let ymin = ys.length ? ys[Math.floor(ys.length * 0.01)] : -5, ymax = ys.length ? ys[Math.ceil(ys.length * 0.99) - 1] : 5;
+  if (ymin > 0) ymin = Math.min(0, ymin); if (ymax < 0) ymax = Math.max(0, ymax);
+  if (ymax - ymin < 1e-9) { ymin -= 1; ymax += 1; }
+  const yp = (ymax - ymin) * 0.12; ymin -= yp; ymax += yp;
+  const X = x => pad + (x - xmin) / (xmax - xmin) * (W - 2 * pad);
+  const Y = y => H - pad - (y - ymin) / (ymax - ymin) * (H - 2 * pad);
+  // 격자
+  const step = r => { const raw = r / 8, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+  const sx = step(xmax - xmin), sy = step(ymax - ymin);
+  g.strokeStyle = '#eef0f5'; g.lineWidth = 1; g.font = '11px Pretendard,sans-serif'; g.fillStyle = '#8a93a6';
+  for (let x = Math.ceil(xmin / sx) * sx; x <= xmax + 1e-9; x += sx) { g.beginPath(); g.moveTo(X(x), pad); g.lineTo(X(x), H - pad); g.stroke(); g.fillText(fmt(x), X(x) - 6, H - pad + 15); }
+  for (let y = Math.ceil(ymin / sy) * sy; y <= ymax + 1e-9; y += sy) { g.beginPath(); g.moveTo(pad, Y(y)); g.lineTo(W - pad, Y(y)); g.stroke(); g.fillText(fmt(y), 4, Y(y) + 4); }
+  g.strokeStyle = '#5c667a'; g.lineWidth = 1.4;
+  if (ymin < 0 && ymax > 0) { g.beginPath(); g.moveTo(pad, Y(0)); g.lineTo(W - pad, Y(0)); g.stroke(); }
+  if (xmin < 0 && xmax > 0) { g.beginPath(); g.moveTo(X(0), pad); g.lineTo(X(0), H - pad); g.stroke(); }
+  g.fillStyle = '#5c667a'; g.fillText('x', W - pad + 8, (ymin < 0 && ymax > 0 ? Y(0) : H - pad) + 4); g.fillText('y', (xmin < 0 && xmax > 0 ? X(0) : pad) - 3, pad - 8);
+  // 곡선
+  g.save(); g.beginPath(); g.rect(pad, pad - 4, W - 2 * pad, H - 2 * pad + 8); g.clip();
+  opt.series.forEach(s => {
+    const a = Math.max(xmin, s.from ?? -Infinity), b = Math.min(xmax, s.to ?? Infinity); if (!(b > a)) return;
+    g.strokeStyle = s.color; g.lineWidth = s.width || 2.6; g.setLineDash(s.dash ? [7, 5] : []);
+    g.beginPath(); let pen = false, py = null; const N = 600;
+    for (let k = 0; k <= N; k++) {
+      const x = a + (b - a) * k / N; const y = s.f(x);
+      if (!isFinite(y) || (py !== null && Math.abs(y - py) > (ymax - ymin) * 0.25)) { pen = false; py = isFinite(y) ? y : null; if (isFinite(y)) { g.moveTo(X(x), Y(y)); pen = true; } continue; }
+      if (!pen) { g.moveTo(X(x), Y(y)); pen = true; } else g.lineTo(X(x), Y(y)); py = y;
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.dots) [[s.from, s.fromIn], [s.to, s.toIn]].forEach(([x, inc]) => {
+      if (x == null || !isFinite(x) || x < xmin || x > xmax) return; const y = s.f(x); if (!isFinite(y)) return;
+      g.beginPath(); g.arc(X(x), Y(y), 5, 0, Math.PI * 2); g.fillStyle = inc ? s.color : '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = s.color; g.stroke();
+    });
+  });
+  (opt.points || []).forEach(p => {
+    if (!isFinite(p.y)) return; g.beginPath(); g.arc(X(p.x), Y(p.y), 5, 0, Math.PI * 2); g.fillStyle = p.color || '#e03131'; g.fill();
+    if (p.label) { g.fillStyle = '#343a40'; g.font = 'bold 12px Pretendard,sans-serif'; g.fillText(p.label, X(p.x) + 7, Y(p.y) - 8); }
+  });
+  g.restore();
+}
+function downloadCanvas(id, name) {
+  const c = $(id); if (!c) return;
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = name; a.click();
+}
+
+/* ===================== 주제 1: 구간별 함수 분석 ===================== */
+function analyzePieces() {
+  const m = S.m1; const out = { pieces: [], errors: [], points: [] };
+  m.pieces.forEach((p, i) => {
+    if (!String(p.expr).trim()) return;
+    const c = tryCompile(p.expr); const from = parseNum(p.from), to = parseNum(p.to);
+    if (c.err) { out.errors.push(`${i + 1}번째 식: ${c.err}`); return; }
+    if (Number.isNaN(from) || Number.isNaN(to)) { out.errors.push(`${i + 1}번째 구간의 범위 값을 확인하세요`); return; }
+    if (from !== null && to !== null && !(to > from)) { out.errors.push(`${i + 1}번째 구간: 끝값이 시작값보다 커야 합니다`); return; }
+    out.pieces.push({ idx: i, f: c.f, from: from === null ? -Infinity : from, to: to === null ? Infinity : to, fromIn: !!p.fromIn, toIn: !!p.toIn, expr: p.expr, fromRaw: p.from, toRaw: p.to });
+  });
+  out.pieces.sort((a, b) => a.from - b.from);
+  for (let k = 0; k < out.pieces.length - 1; k++) {
+    const A = out.pieces[k], B = out.pieces[k + 1];
+    if (isFinite(A.to) && Math.abs(A.to - B.from) < 1e-9) {
+      const a = A.to;
+      const ev = (f, x, d) => { let v = f(x); if (!isFinite(v)) v = f(x + d); return v; };
+      const L = ev(A.f, a, -1e-7), R = ev(B.f, a, 1e-7);
+      let fa = null;
+      if (A.toIn && B.fromIn) out.errors.push(`x=${fmt(a)}이(가) 두 구간에 모두 포함되어 있습니다 (함수가 아님)`);
+      if (A.toIn) fa = L; else if (B.fromIn) fa = R;
+      const limExists = Math.abs(L - R) < 1e-6;
+      const cont = limExists && fa !== null && Math.abs(fa - L) < 1e-6;
+      out.points.push({ a, L, R, fa, limExists, cont });
+    } else if (isFinite(A.to) && B.from > A.to + 1e-9) {
+      out.errors.push(`x=${fmt(A.to)}와 x=${fmt(B.from)} 사이에 정의되지 않은 구간이 있습니다`);
+    } else if (isFinite(A.to) && B.from < A.to - 1e-9) {
+      out.errors.push(`${A.idx + 1}번째와 ${B.idx + 1}번째 구간이 겹칩니다`);
+    }
+  }
+  return out;
+}
+function pieceRangeText(p) {
+  const f = String(p.from ?? '').trim(), t = String(p.to ?? '').trim();
+  if (f && t) return `${pretty(f)} ${p.fromIn ? '≤' : '<'} x ${p.toIn ? '≤' : '<'} ${pretty(t)}`;
+  if (f) return `x ${p.fromIn ? '≥' : '>'} ${pretty(f)}`;
+  if (t) return `x ${p.toIn ? '≤' : '<'} ${pretty(t)}`;
+  return '모든 실수 x';
+}
+
+/* ===================== 주제 2: 도함수 분석 ===================== */
+function analyzePoly() {
+  const m = S.m2; const out = { errors: [] };
+  if (!m.fexpr.trim()) return out;
+  const c = tryCompile(m.fexpr); if (c.err) { out.errors.push('f(x): ' + c.err); return out; }
+  const f = c.f; out.f = f;
+  const h = 1e-5; const df = x => (f(x + h) - f(x - h)) / (2 * h); out.df = df;
+  let xmin = parseNum(m.xmin), xmax = parseNum(m.xmax);
+  if (!(xmax > xmin)) { xmin = -5; xmax = 5; }
+  out.xmin = xmin; out.xmax = xmax;
+  // 임계점 찾기 (범위를 넓혀서 탐색)
+  const lo = xmin - (xmax - xmin), hi = xmax + (xmax - xmin), N = 4000;
+  const crit = [];
+  let prev = df(lo);
+  const vals = [];
+  for (let k = 0; k <= N; k++) vals.push(df(lo + (hi - lo) * k / N));
+  const scale = Math.max(1, ...vals.map(Math.abs)) * 1e-6;
+  for (let k = 1; k <= N; k++) {
+    const x0 = lo + (hi - lo) * (k - 1) / N, x1 = lo + (hi - lo) * k / N, v0 = vals[k - 1], v1 = vals[k];
+    if (v0 === 0) continue;
+    if (v0 * v1 < 0 || v1 === 0) {
+      let a = x0, b = x1; for (let it = 0; it < 60; it++) { const mid = (a + b) / 2; if (df(a) * df(mid) <= 0) b = mid; else a = mid; }
+      crit.push((a + b) / 2);
+    } else if (k < N && v0 * vals[k + 1] > 0 && Math.abs(v1) <= Math.abs(v0) && Math.abs(v1) <= Math.abs(vals[k + 1])) {
+      // 부호가 바뀌지 않는 중근 후보: |f'| 최소점을 정밀 탐색해 실제로 0인지 확인
+      let a = x0, b = lo + (hi - lo) * (k + 1) / N;
+      for (let it = 0; it < 80; it++) { const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3; if (Math.abs(df(m1)) < Math.abs(df(m2))) b = m2; else a = m1; }
+      const xs = (a + b) / 2;
+      if (Math.abs(df(xs)) < scale) crit.push(xs);
+    }
+  }
+  const cs = [];
+  crit.forEach(x => { const r = Math.abs(x - Math.round(x)) < 1e-3 ? Math.round(x) : Math.round(x * 1e3) / 1e3; if (!cs.some(y => Math.abs(y - r) < 1e-2)) cs.push(r); });
+  cs.sort((a, b) => a - b);
+  out.crit = cs.slice(0, 6);
+  // 증감표
+  const pts = out.crit;
+  const sgn = v => Math.abs(v) < 1e-7 ? '0' : v > 0 ? '+' : '−';
+  const mids = []; const bounds = [-Infinity, ...pts, Infinity];
+  for (let k = 0; k < bounds.length - 1; k++) {
+    const a = bounds[k], b = bounds[k + 1];
+    const xm = !isFinite(a) && !isFinite(b) ? 0 : !isFinite(a) ? b - 1 : !isFinite(b) ? a + 1 : (a + b) / 2;
+    mids.push(df(xm));
+  }
+  const header = ['x'], dRow = ["f'(x)"], fRow = ['f(x)'];
+  for (let k = 0; k < mids.length; k++) {
+    header.push('⋯'); dRow.push(sgn(mids[k])); fRow.push(mids[k] > 0 ? '↗' : mids[k] < 0 ? '↘' : '→');
+    if (k < pts.length) {
+      const a = pts[k]; header.push(fmt(a)); dRow.push('0');
+      const l = mids[k], r = mids[k + 1]; const kind = l > 0 && r < 0 ? '극대' : l < 0 && r > 0 ? '극소' : '';
+      fRow.push((kind ? kind + ' ' : '') + fmt(f(a)));
+    }
+  }
+  out.table = [header, dRow, fRow];
+  out.extrema = pts.map((a, k) => { const l = mids[k], r = mids[k + 1]; return { x: a, y: f(a), kind: l > 0 && r < 0 ? '극대' : l < 0 && r > 0 ? '극소' : '' }; });
+  // 학생 도함수 확인
+  if (m.dfexpr.trim()) {
+    const d = tryCompile(m.dfexpr);
+    if (d.err) out.dfCheck = { ok: false, msg: "f'(x) 식: " + d.err };
+    else {
+      const xs = [-2.7, -1.3, -0.4, 0.6, 1.9, 3.1, xmin, xmax];
+      const ok = xs.every(x => { const a = d.f(x), b = df(x); return Math.abs(a - b) <= 1e-3 * Math.max(1, Math.abs(b)); });
+      out.dfCheck = ok ? { ok: true, msg: "✅ 입력한 f'(x)가 f(x)의 도함수와 일치합니다. 따라서 f(x)는 f'(x)의 원시함수 중 하나입니다." }
+                       : { ok: false, msg: "⚠️ 입력한 f'(x)가 f(x)를 미분한 결과와 다릅니다. 각 항을 다시 미분해 보세요. (힌트: (xⁿ)' = n·xⁿ⁻¹)" };
+      out.dfStudent = d.f;
+    }
+  }
+  return out;
+}
+
+/* ===================== Claude API ===================== */
+async function callClaude(system, user, maxTokens = 1500) {
+  const st = getSettings();
+  if (!st.key) throw new Error('API 키가 설정되지 않았습니다. 선생님께 ⚙️ 설정을 요청하세요.');
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': st.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: st.model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] })
+  });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+  return (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();
+}
+function parseJSON(txt) {
+  let t = txt.replace(/```json|```/g, '').trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b < 0) throw new Error('AI 응답을 해석하지 못했습니다. 다시 시도해 주세요.');
+  return JSON.parse(t.slice(a, b + 1));
+}
+const SYS_COACH = `너는 고등학교 2학년 수학(수학Ⅱ: 함수의 극한과 연속, 미분, 적분) 탐구활동을 지도하는 교사 코치다.
+원칙:
+1) 학생 대신 답이나 보고서 문장을 써 주지 않는다. 스스로 생각하도록 힌트와 질문을 준다.
+2) 수학적 오류(정의, 부등호, 경계값 포함 여부, 계산, 용어)는 정확히 짚되, 바로 정답을 주지 말고 어디를 다시 보면 되는지 알려 준다.
+3) 고2 수준의 교과 용어(좌극한, 우극한, 극한값, 함숫값, 연속, 도함수, 증가·감소, 극대·극소, 원시함수, 적분상수)를 사용한다.
+4) 칭찬은 구체적으로 짧게, 개선점은 실행 가능하게 쓴다.
+5) 한국어로, **굵은 소제목**과 글머리표(-)로 구조화하여 500~800자로 답한다. 표나 코드블록은 쓰지 않는다.`;
+function topicCtx() {
+  const T = TOPICS[S.info.topic];
+  return `[수행평가 주제] ${T.full}\n[핵심 개념] ${T.concepts}`;
+}
+function modelSummary() {
+  if (S.info.topic === '1') {
+    const m = S.m1, A = analyzePieces();
+    const pcs = m.pieces.filter(p => p.expr.trim()).map(p => `  f(x) = ${p.expr}  (${pieceRangeText(p)})`).join('\n');
+    const pts = A.points.map(p => `  x=${fmt(p.a)}: 좌극한 ${fmt(p.L)}, 우극한 ${fmt(p.R)}, 함숫값 ${p.fa === null ? '정의 안 됨' : fmt(p.fa)}, 극한값 ${p.limExists ? '존재' : '없음'}, ${p.cont ? '연속' : '불연속'}`).join('\n');
+    return `[실생활 사례] ${m.caseDesc}\n[x의 의미] ${m.xMeaning}\n[y의 의미] ${m.yMeaning}\n[구성한 함수]\n${pcs}\n[경계점 자동 분석]\n${pts || '  (없음)'}\n[학생의 함수 구성 설명] ${m.explain}`;
+  } else {
+    const m = S.m2, A = analyzePoly();
+    const tb = A.table ? A.table.map(r => r.join(' | ')).join('\n  ') : '(없음)';
+    return `[실생활 사례] ${m.caseDesc}\n[분석 함수] f(x) = ${m.fexpr}\n[학생이 구한 도함수] f'(x) = ${m.dfexpr} (${A.dfCheck ? (A.dfCheck.ok ? '정답 확인됨' : '불일치') : '미입력'})\n[증감표(자동)]\n  ${tb}\n[원시함수 쪽 양] ${m.qPrim}\n[도함수 쪽 양] ${m.qDeriv}\n[독립변수] ${m.qVar}\n[도식 설명] ${m.diagram}\n[학생의 개형 추론 설명] ${m.explain}`;
+  }
+}
+async function runAI(btn, fn) {
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> AI가 생각하는 중...';
+  try { await fn(); } catch (e) { alert('AI 요청 실패: ' + e.message); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+/* ===================== 렌더링 ===================== */
+function renderStepper() {
+  $('stepper').innerHTML = STEPS.map((s, i) => {
+    const cls = i === S.step ? 'on' : i < S.maxStep || (i <= S.maxStep && i !== S.step) ? 'done' : i > S.maxStep ? 'lock' : '';
+    return `<button class="st ${cls}" onclick="goStep(${i})"><div class="n">${s.n}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const i = S.info;
+  $('who').textContent = i.name ? `${i.cls}반 · ${i.sid} · ${i.name}` : '학생 정보 미입력';
+}
+function goStep(i) {
+  if (i > S.maxStep) { toast('이전 단계를 먼저 완료하세요'); return; }
+  S.step = i; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextStep() {
+  const err = validate(S.step); if (err) { toast(err); return; }
+  S.step++; S.maxStep = Math.max(S.maxStep, S.step); save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function prevStep() { if (S.step > 0) { S.step--; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+function validate(i) {
+  const need = (v, m) => (!String(v || '').trim() ? m : null);
+  if (i === 0) return need(S.info.cls, '수업반을 선택하세요') || need(S.info.sid, '학번을 입력하세요') || need(S.info.name, '이름을 입력하세요') || (!S.info.topic ? '수행평가 주제를 선택하세요' : null);
+  if (i === 1) return need(S.review.summary, '수행평가에서 한 활동을 요약해 주세요') || need(S.review.concept, '이해한 핵심 개념을 적어 주세요');
+  if (i === 2) return need(S.question.question, '심화 탐구 질문을 정해 주세요') || need(S.question.motive, '탐구 동기를 적어 주세요');
+  if (i === 3) {
+    if (S.info.topic === '1') { const A = analyzePieces(); return need(S.m1.caseDesc, '실생활 사례를 설명해 주세요') || (A.pieces.length < 2 ? '구간별 함수를 2개 이상 입력하세요' : null); }
+    return need(S.m2.caseDesc, '실생활 사례를 설명해 주세요') || need(S.m2.fexpr, '분석할 함수 f(x)를 입력하세요') || need(S.m2.dfexpr, "도함수 f'(x)를 직접 구해 입력하세요");
+  }
+  if (i === 4) return need(S.analysis.a1, '첫 번째 분석 질문에 답해 주세요') || need(S.analysis.a2, '두 번째 분석 질문에 답해 주세요');
+  if (i === 5) return need(S.conclusion.conclusion, '결론을 적어 주세요') || need(S.conclusion.learned, '새롭게 알게 된 점을 적어 주세요');
+  return null;
+}
+function field(path, label, opt = {}) {
+  const v = escH(getPath(S, path) || '');
+  const hint = opt.hint ? `<span class="hint">${opt.hint}</span>` : '';
+  const ph = escH(opt.ph || '');
+  const input = opt.input
+    ? `<input type="text" data-bind="${path}" value="${v}" placeholder="${ph}" class="${opt.mono ? 'mono' : ''}">`
+    : `<textarea data-bind="${path}" placeholder="${ph}" style="min-height:${opt.h || 100}px">${v}</textarea><div class="counter" data-count="${path}">${(getPath(S, path) || '').length}자</div>`;
+  return `<label class="f">${label}${hint}</label>${input}`;
+}
+function fbBox(path) {
+  const v = getPath(S, path);
+  return `<div id="fb_${path.replace(/\./g, '_')}">${v ? `<div class="fb"><div class="fbh">🤖 AI 탐구 코치</div>${md(v)}</div>` : ''}</div>`;
+}
+function setFb(path, txt) { setPath(S, path, txt); save(); const el = $('fb_' + path.replace(/\./g, '_')); if (el) el.innerHTML = `<div class="fb"><div class="fbh">🤖 AI 탐구 코치</div>${md(txt)}</div>`; }
+function navBar(nextLabel = '다음 단계 →') {
+  return `<div class="nav">${S.step > 0 ? '<button class="btn b-ghost" onclick="prevStep()">← 이전</button>' : '<span></span>'}
+    ${S.step < STEPS.length - 1 ? `<button class="btn b-pri b-big" onclick="nextStep()">${nextLabel}</button>` : ''}</div>`;
+}
+function topicBox() { const T = TOPICS[S.info.topic]; return T ? `<div class="topicbox">📌 <b>수행평가 주제 ${S.info.topic}</b> — ${T.full}</div>` : ''; }
+
+function render() {
+  renderStepper();
+  const fn = [rInfo, rReview, rQuestion, rModel, rAnalysis, rConclusion, rReport][S.step];
+  $('stage').innerHTML = fn();
+  bindInputs();
+  if (S.step === 3) refreshModel();
+}
+function bindInputs() {
+  document.querySelectorAll('[data-bind]').forEach(el => {
+    const ev = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(ev, () => {
+      const p = el.dataset.bind; const v = el.type === 'checkbox' ? el.checked : el.value;
+      setPath(S, p, v); save();
+      const c = document.querySelector(`[data-count="${p}"]`); if (c) c.textContent = String(v).length + '자';
+      if (p.startsWith('info.')) renderStepper();
+      if (S.step === 3 && (p.startsWith('m1.') || p.startsWith('m2.')) && !/explain|caseDesc|Meaning|diagram|q(Prim|Deriv|Var)/.test(p)) { clearTimeout(window._mt); window._mt = setTimeout(refreshModel, 250); }
+    });
+  });
+}
+
+/* ----- STEP 1 ----- */
+function rInfo() {
+  const st = getSettings(); const i = S.info;
+  const opts = st.classes.map(c => `<option ${i.cls === c ? 'selected' : ''}>${escH(c)}</option>`).join('');
+  const tp = k => `<div class="tp ${i.topic === k ? 'sel' : ''}" onclick="pickTopic('${k}')"><span class="tag">주제 ${k}</span><div class="tt">${TOPICS[k].short}</div><div class="td">${TOPICS[k].full}</div></div>`;
+  return `<div class="card"><h2>👋 기본 정보</h2><p class="lead">수업반, 학번, 이름을 입력하고 내가 수행한 수행평가 주제를 선택하세요.</p>
+    <div class="row">
+      <div><label class="f">수업반</label><select data-bind="info.cls"><option value="">선택</option>${opts}</select></div>
+      <div><label class="f">학번</label><input type="text" data-bind="info.sid" value="${escH(i.sid)}" placeholder="예: 20315"></div>
+      <div><label class="f">이름</label><input type="text" data-bind="info.name" value="${escH(i.name)}" placeholder="예: 홍길동"></div>
+    </div>
+    <h3><span class="num">주제</span> 심화할 수행평가 주제 선택</h3>
+    <div class="topics">${tp('1')}${tp('2')}</div>
+    <div class="guide" style="margin-top:18px"><b>🧭 이 앱의 탐구 흐름</b>
+      <ul><li><b>돌아보기</b> → 수행평가에서 한 활동과 이해한 개념 정리</li>
+      <li><b>질문 세우기</b> → 수행평가를 한 걸음 더 깊게 만드는 탐구 질문 설정</li>
+      <li><b>모델링</b> → 실생활 사례를 함수로 만들고 그래프와 표로 분석</li>
+      <li><b>해석·결론</b> → 수학적 언어로 설명하고 성찰</li>
+      <li><b>보고서</b> → 한글(HWPX) 파일로 내려받기</li></ul>
+      <p class="small" style="margin:8px 0 0">입력 내용은 이 브라우저에 자동 저장됩니다. 다른 컴퓨터에서 이어 하려면 상단 💾 저장으로 파일을 받아 두세요.</p>
+    </div>
+    ${navBar('탐구 시작하기 →')}</div>`;
+}
+function pickTopic(k) {
+  if (S.info.topic && S.info.topic !== k && S.maxStep > 1 && !confirm('주제를 바꾸면 모델링 단계 내용이 맞지 않을 수 있습니다. 바꿀까요?')) return;
+  S.info.topic = k; save(); render();
+}
+
+/* ----- STEP 2 ----- */
+function rReview() {
+  const t = S.info.topic;
+  const g = t === '1'
+    ? `<ul><li>수행평가에서 <b>주어진 불연속 함수</b>는 어떤 모양이었나요? 어느 점에서 불연속이었나요?</li><li>그 점에서 <b>좌극한, 우극한, 함숫값</b>은 각각 얼마였나요?</li><li>내가 찾은 <b>실생활 사례</b>는 무엇이었고, 어떤 함수로 표현했나요?</li></ul>`
+    : `<ul><li>수행평가에서 <b>주어진 함수식</b>은 무엇이었나요? 도함수는 어떻게 구했나요?</li><li><b>f'(x)의 부호</b>로 증가·감소 구간과 극대·극소를 어떻게 찾았나요?</li><li>내가 찾은 <b>실생활 사례</b>와 도식은 어떤 것이었나요?</li></ul>`;
+  return `<div class="card"><h2>🔍 수행평가 돌아보기</h2><p class="lead">심화 탐구의 출발점은 내가 이미 해 본 활동입니다. 기억나는 대로 구체적으로 적어 보세요.</p>
+    ${topicBox()}<div class="guide"><b>떠올려 볼 질문</b>${g}</div>
+    ${field('review.summary', '① 수행평가에서 내가 한 활동 요약', { hint: '분석한 함수, 찾은 사례, 결과', h: 130 })}
+    ${field('review.concept', '② 활동을 통해 이해한 핵심 개념', { hint: '정의를 내 말로 설명해 보기', h: 110 })}
+    ${field('review.wonder', '③ 아쉬웠던 점 · 더 궁금해진 점', { hint: '심화 탐구의 씨앗이 됩니다', h: 100 })}
+    <div style="margin-top:14px"><button class="btn b-ai" onclick="aiReview(this)">🤖 AI 코치에게 개념 점검 받기</button></div>
+    ${fbBox('review.fb')}
+    ${navBar()}</div>`;
+}
+function aiReview(btn) {
+  runAI(btn, async () => {
+    const r = S.review;
+    const txt = await callClaude(SYS_COACH, `${topicCtx()}\n\n[학생이 수행평가에서 한 활동]\n${r.summary}\n\n[학생이 이해한 핵심 개념]\n${r.concept}\n\n[아쉬운 점/궁금한 점]\n${r.wonder}\n\n다음 순서로 피드백하라.\n**잘한 점** (1~2개)\n**개념 점검** (부정확하거나 빠진 개념이 있으면 질문 형태로 짚기)\n**심화 탐구로 나아갈 방향** (수행평가를 한 단계 확장할 수 있는 방향 2가지, 고2 수준에서 실제로 해 볼 수 있는 것)`);
+    setFb('review.fb', txt);
+  });
+}
+
+/* ----- STEP 3 ----- */
+function rQuestion() {
+  const q = S.question;
+  const sug = (q.suggestions || []).map((s, i) => `<div class="sg" onclick="useSugg(${i})"><div class="q">💡 ${escH(s.q)}</div><div class="w">${escH(s.why || '')}</div></div>`).join('');
+  const ex = TOPICS[S.info.topic].examples.map(e => `<span class="pill">${e}</span>`).join('');
+  return `<div class="card"><h2>❓ 심화 탐구 질문 세우기</h2><p class="lead">좋은 탐구 질문은 <b>구체적</b>이고, <b>수학으로 답할 수 있으며</b>, 수행평가보다 <b>한 걸음 더 나아간</b> 질문입니다.</p>
+    ${topicBox()}
+    <div class="guide"><b>질문을 깊게 만드는 방법</b>
+      <ul><li><b>조건 바꾸기</b>: "만약 ~라면 결과는 어떻게 달라질까?"</li>
+      <li><b>일반화하기</b>: "이 성질은 다른 함수(사례)에서도 성립할까?"</li>
+      <li><b>비교하기</b>: "두 사례(함수)의 차이를 수학적으로 설명하면?"</li>
+      <li><b>의미 해석</b>: "이 수학적 성질은 실생활에서 무엇을 뜻할까?"</li></ul>
+      <div style="margin-top:8px">참고할 실생활 사례: ${ex}</div></div>
+    <button class="btn b-ai" onclick="aiSugg(this)">🤖 내 수행평가에 맞는 탐구 질문 추천 받기</button>
+    <div class="sugg">${sug}</div>
+    ${sug ? '<p class="small">추천 질문을 누르면 아래 칸에 들어갑니다. 그대로 쓰지 말고 내 말로 다듬어 보세요.</p>' : ''}
+    ${field('question.question', '나의 심화 탐구 질문', { h: 70, ph: '예: 주차요금처럼 구간마다 값이 뛰는 함수에서 요금 단위 시간을 줄이면 불연속점과 점프의 크기는 어떻게 변할까?' })}
+    ${field('question.motive', '탐구 동기', { hint: '왜 이 질문이 궁금해졌나요?', h: 100 })}
+    ${field('question.method', '탐구 방법(계획)', { hint: '어떤 자료를 찾고, 어떤 함수·표·그래프로 분석할지', h: 100 })}
+    <div style="margin-top:14px"><button class="btn b-ai" onclick="aiQuestion(this)">🤖 탐구 질문 점검 받기</button></div>
+    ${fbBox('question.fb')}
+    ${navBar()}</div>`;
+}
+function useSugg(i) { S.question.question = S.question.suggestions[i].q; save(); render(); }
+function aiSugg(btn) {
+  runAI(btn, async () => {
+    const r = S.review;
+    const txt = await callClaude(SYS_COACH + '\n이번 요청은 반드시 JSON만 출력한다.', `${topicCtx()}\n\n[학생의 수행평가 활동] ${r.summary}\n[이해한 개념] ${r.concept}\n[궁금한 점] ${r.wonder}\n\n이 학생이 수행평가를 심화할 수 있는 탐구 질문 4개를 제안하라. 각 질문은 고2 수학Ⅱ 범위로 답할 수 있고, 실생활 사례와 연결되며, 서로 다른 방향(조건 바꾸기/일반화/비교/의미 해석)이어야 한다. 학생의 궁금한 점을 우선 반영하라.\n출력 형식: {"questions":[{"q":"질문","why":"이 질문으로 무엇을 탐구할 수 있는지 한 문장"}]}`, 1200);
+    const j = parseJSON(txt); S.question.suggestions = (j.questions || []).slice(0, 5); save(); render();
+  });
+}
+function aiQuestion(btn) {
+  runAI(btn, async () => {
+    const q = S.question;
+    const txt = await callClaude(SYS_COACH, `${topicCtx()}\n[수행평가 활동] ${S.review.summary}\n\n[심화 탐구 질문] ${q.question}\n[탐구 동기] ${q.motive}\n[탐구 방법] ${q.method}\n\n다음 기준으로 점검하라.\n**질문의 명확성** (변수와 조건이 분명한가)\n**수학적 깊이** (수행평가보다 무엇이 더 깊어졌는가)\n**탐구 가능성** (고2가 함수·표·그래프로 실제 분석할 수 있는가)\n**다듬기 제안** (질문을 더 좋게 만들 수 있는 방향을 질문 형태로 1~2개. 완성된 문장을 대신 써 주지 말 것)`);
+    setFb('question.fb', txt);
+  });
+}
+
+/* ----- STEP 4 ----- */
+function rModel() { return S.info.topic === '1' ? rModel1() : rModel2(); }
+function rModel1() {
+  const m = S.m1;
+  const rows = m.pieces.map((p, i) => `<tr>
+      <td>${i + 1}</td>
+      <td><input type="text" class="mono" data-bind="m1.pieces.${i}.expr" value="${escH(p.expr)}" placeholder="예: 1000"></td>
+      <td style="width:90px"><input type="text" class="mono" data-bind="m1.pieces.${i}.from" value="${escH(p.from)}" placeholder="비우면 -∞"></td>
+      <td style="width:62px"><input type="checkbox" data-bind="m1.pieces.${i}.fromIn" ${p.fromIn ? 'checked' : ''}></td>
+      <td style="width:90px"><input type="text" class="mono" data-bind="m1.pieces.${i}.to" value="${escH(p.to)}" placeholder="비우면 ∞"></td>
+      <td style="width:62px"><input type="checkbox" data-bind="m1.pieces.${i}.toIn" ${p.toIn ? 'checked' : ''}></td>
+      <td style="width:44px"><button class="btn b-ghost b-sm" onclick="delPiece(${i})">✕</button></td></tr>`).join('');
+  return `<div class="card"><h2>📈 수학적 모델링 — 실생활 불연속을 함수로</h2><p class="lead">극한값이 존재하지 않는(좌극한 ≠ 우극한) 실생활 사례를 <b>구간별로 정의된 함수</b>로 구성해 봅니다.</p>
+    ${topicBox()}
+    <div class="guide"><b>함수 구성 팁</b><ul>
+      <li>먼저 <b>x(독립변수)와 y(종속변수)가 무엇인지, 단위는 무엇인지</b> 정하세요. (예: x = 주차 시간(분), y = 요금(원))</li>
+      <li>요금표·규정 같은 <b>실제 자료</b>를 찾아 구간을 나누세요. 출처는 결론 단계의 참고자료에 적습니다.</li>
+      <li><b>경계값이 어느 구간에 포함되는지</b>(≤, &lt;)가 함숫값을 결정합니다. 실제 규정에 맞게 체크하세요.</li>
+      <li>식 입력: <code>2x+1</code>, <code>x^2</code>, <code>500*x</code>, <code>floor(x/10)*100</code>, <code>sqrt(x)</code> 형식을 쓸 수 있습니다.</li></ul></div>
+    ${field('m1.caseDesc', '① 실생활 사례 설명', { hint: '어떤 상황에서 값이 갑자기 뛰나요? 자료 출처도 함께', h: 100 })}
+    <div class="row">
+      <div>${field('m1.xMeaning', '② x의 의미(단위)', { input: true, ph: '예: 주차 시간(분)' })}</div>
+      <div>${field('m1.yMeaning', '③ y의 의미(단위)', { input: true, ph: '예: 주차 요금(원)' })}</div>
+    </div>
+    <h3><span class="num">④</span> 구간별 함수 입력</h3>
+    <table class="pc"><thead><tr><th>#</th><th>식 f(x)</th><th>시작값</th><th>시작 포함</th><th>끝값</th><th>끝 포함</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn b-ghost b-sm" onclick="addPiece()">＋ 구간 추가</button>
+      <span class="small" style="margin-left:auto">그래프 x 범위</span>
+      <input type="text" class="mono" data-bind="m1.xmin" value="${escH(m.xmin)}" style="width:80px">
+      <span>~</span>
+      <input type="text" class="mono" data-bind="m1.xmax" value="${escH(m.xmax)}" style="width:80px">
+    </div>
+    <div class="canvas-wrap"><canvas id="cv"></canvas><div class="legend">● 채운 점: 구간에 포함 &nbsp; ○ 빈 점: 포함되지 않음
+      <button class="btn b-ghost b-sm" style="margin-left:auto" onclick="downloadCanvas('cv','그래프_${escH(S.info.sid)}.png')">🖼 그래프 PNG 저장</button></div></div>
+    <div id="anaOut" class="ana"></div>
+    ${field('m1.explain', '⑤ 함수를 이렇게 구성한 이유', { hint: '각 구간의 식과 경계값 포함 여부를 실제 규칙과 연결해 설명', h: 120 })}
+    <div style="margin-top:14px"><button class="btn b-ai" onclick="aiModel(this)">🤖 AI 코치에게 모델 검토 받기</button></div>
+    ${fbBox('m1.fb')}
+    ${navBar()}</div>`;
+}
+function addPiece() { S.m1.pieces.push({ expr: '', from: '', to: '', fromIn: true, toIn: false }); save(); render(); }
+function delPiece(i) { if (S.m1.pieces.length <= 1) return; S.m1.pieces.splice(i, 1); save(); render(); }
+
+function rModel2() {
+  const m = S.m2;
+  return `<div class="card"><h2>📈 수학적 모델링 — 도함수로 그래프 개형 추론</h2><p class="lead">다항함수의 도함수를 직접 구하고, <b>f'(x)의 부호</b>로 증가·감소와 극값을 찾아 개형을 추론합니다. 그리고 실생활에서 <b>원시함수 ↔ 도함수</b> 관계를 도식화합니다.</p>
+    ${topicBox()}
+    <div class="guide"><b>탐구 팁</b><ul>
+      <li>수행평가의 함수보다 <b>한 단계 확장</b>된 함수를 분석해 보세요. (예: 차수 높이기, 계수 바꾸기, 실생활 자료에 맞춘 함수)</li>
+      <li><b>f'(x)는 직접 계산</b>해서 입력하세요. 앱이 맞는지 확인해 줍니다.</li>
+      <li>f(x)에 상수 C를 더해도 f'(x)는 같습니다 → 아래 <b>C 슬라이더</b>로 확인해 보세요. 이것이 원시함수에 적분상수가 붙는 이유입니다.</li>
+      <li>식 입력 예: <code>x^3-3x^2-9x+2</code>, <code>-2x^3+6x</code>, <code>(x-1)^2(x+2)</code></li></ul></div>
+    ${field('m2.caseDesc', '① 실생활 사례 설명', { hint: '어떤 양과 그 변화율을 다루나요? 자료 출처도 함께', h: 100 })}
+    <div class="row">
+      <div>${field('m2.fexpr', '② 분석할 함수 f(x)', { input: true, mono: true, ph: '예: x^3-3x^2-9x+2' })}</div>
+      <div>${field('m2.dfexpr', "③ 내가 구한 도함수 f'(x)", { input: true, mono: true, ph: '예: 3x^2-6x-9' })}</div>
+    </div>
+    <div id="dfMsg"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="small">C (f(x)+C 비교)</span>
+      <input type="range" min="-20" max="20" step="1" data-bind="m2.cShift" value="${escH(m.cShift)}" style="width:180px" oninput="document.getElementById('cval').textContent=this.value">
+      <b id="cval">${escH(m.cShift)}</b>
+      <span class="small" style="margin-left:auto">그래프 x 범위</span>
+      <input type="text" class="mono" data-bind="m2.xmin" value="${escH(m.xmin)}" style="width:80px"><span>~</span>
+      <input type="text" class="mono" data-bind="m2.xmax" value="${escH(m.xmax)}" style="width:80px">
+    </div>
+    <div class="canvas-wrap"><canvas id="cv"></canvas>
+      <div class="legend"><span><i style="background:#3b5bdb"></i>y = f(x)</span><span><i style="background:#e8590c"></i>y = f'(x)</span><span><i style="background:#adb5bd"></i>y = f(x) + C</span><span>● 극대·극소</span>
+      <button class="btn b-ghost b-sm" style="margin-left:auto" onclick="downloadCanvas('cv','그래프_${escH(S.info.sid)}.png')">🖼 그래프 PNG 저장</button></div></div>
+    <div id="anaOut" class="ana"></div>
+    <h3><span class="num">④</span> 실생활 도식화: 원시함수 ↔ 도함수</h3>
+    <div class="row">
+      <div>${field('m2.qPrim', '원시함수가 나타내는 양', { input: true, ph: '예: 위치 s(t) (m)' })}</div>
+      <div>${field('m2.qDeriv', '도함수가 나타내는 양', { input: true, ph: "예: 속도 v(t)=s'(t) (m/s)" })}</div>
+      <div>${field('m2.qVar', '독립변수', { input: true, ph: '예: 시간 t (초)' })}</div>
+    </div>
+    ${field('m2.diagram', '도식 설명', { hint: '화살표로 관계를 그린다면? 예: 위치 →(미분)→ 속도, 속도 →(적분)→ 위치 + C', h: 100 })}
+    ${field('m2.explain', '⑤ 도함수의 부호로 그래프 개형을 추론한 과정', { hint: '증감표를 근거로 단계별로', h: 130 })}
+    <div style="margin-top:14px"><button class="btn b-ai" onclick="aiModel(this)">🤖 AI 코치에게 모델 검토 받기</button></div>
+    ${fbBox('m2.fb')}
+    ${navBar()}</div>`;
+}
+
+function refreshModel() {
+  const cv = $('cv'); if (!cv) return;
+  if (S.info.topic === '1') {
+    const A = analyzePieces();
+    const xmin = parseNum(S.m1.xmin), xmax = parseNum(S.m1.xmax);
+    drawGraph(cv, { xmin, xmax, series: A.pieces.map((p, k) => ({ f: p.f, from: p.from, to: p.to, fromIn: p.fromIn, toIn: p.toIn, color: COLORS[k % COLORS.length], dots: true })) });
+    let h = '';
+    if (A.errors.length) h += A.errors.map(e => `<div class="msg ng">⚠️ ${escH(e)}</div>`).join('');
+    if (A.points.length) {
+      h += `<h3><span class="num">자동</span> 경계점에서의 극한과 연속 분석</h3><table><tr><th>경계점 x=a</th><th>좌극한<br>lim(x→a−)</th><th>우극한<br>lim(x→a+)</th><th>함숫값 f(a)</th><th>극한값</th><th>연속성</th></tr>` +
+        A.points.map(p => `<tr><td>${fmt(p.a)}</td><td>${fmt(p.L)}</td><td>${fmt(p.R)}</td><td>${p.fa === null ? '정의 안 됨' : fmt(p.fa)}</td><td class="${p.limExists ? 'ok' : 'ng'}">${p.limExists ? '존재 (' + fmt(p.L) + ')' : '존재하지 않음'}</td><td class="${p.cont ? 'ok' : 'ng'}">${p.cont ? '연속' : '불연속'}</td></tr>`).join('') + '</table>';
+      if (!A.points.some(p => !p.limExists)) h += `<div class="msg wn">💡 아직 극한값이 존재하지 않는(좌극한 ≠ 우극한) 점이 없습니다. 주제에 맞는 사례인지 확인해 보세요.</div>`;
+      h += `<p class="small">※ 자동 분석은 구간이 맞닿는 경계점만 계산합니다. 식 안에 floor 같은 함수를 쓴 경우 그 내부의 불연속점은 직접 분석해 설명하세요.</p>`;
+    }
+    $('anaOut').innerHTML = h;
+  } else {
+    const A = analyzePoly();
+    let h = '';
+    if (A.errors.length) h += A.errors.map(e => `<div class="msg ng">⚠️ ${escH(e)}</div>`).join('');
+    $('dfMsg').innerHTML = A.dfCheck ? `<div class="msg ${A.dfCheck.ok ? 'ok' : 'ng'}">${escH(A.dfCheck.msg)}</div>` : '';
+    if (A.f) {
+      const C = parseFloat(S.m2.cShift) || 0;
+      const series = [];
+      if (C !== 0) series.push({ f: x => A.f(x) + C, color: '#adb5bd', dash: true, width: 2 });
+      series.push({ f: A.df, color: '#e8590c', width: 2.2, dash: true });
+      series.push({ f: A.f, color: '#3b5bdb' });
+      drawGraph(cv, { xmin: A.xmin, xmax: A.xmax, series, points: A.extrema.filter(e => e.kind).map(e => ({ x: e.x, y: e.y, color: e.kind === '극대' ? '#e03131' : '#1971c2', label: `${e.kind} (${fmt(e.x)}, ${fmt(e.y)})` })) });
+      if (A.table) {
+        h += `<h3><span class="num">자동</span> 증감표 (내가 만든 증감표와 비교해 보세요)</h3><table>` + A.table.map((r, i) => '<tr>' + r.map((c, j) => (i === 0 || j === 0) ? `<th>${escH(c)}</th>` : `<td>${escH(c)}</td>`).join('') + '</tr>').join('') + '</table>';
+        if (!A.crit.length) h += `<div class="msg wn">f'(x)=0인 점이 없습니다. 극값이 없는 함수입니다.</div>`;
+      }
+    } else drawGraph(cv, { xmin: parseNum(S.m2.xmin), xmax: parseNum(S.m2.xmax), series: [] });
+    $('anaOut').innerHTML = h;
+  }
+}
+function aiModel(btn) {
+  runAI(btn, async () => {
+    const extra = S.info.topic === '1'
+      ? '특히 다음을 점검하라: 실생활 규칙과 함수식·구간·경계값 포함 여부(≤,<)가 일치하는가, 극한값이 존재하지 않는 점이 있는가(좌극한≠우극한), x·y의 의미와 단위가 분명한가, 함수의 정의(한 x에 한 y)가 지켜졌는가.'
+      : "특히 다음을 점검하라: 도함수 계산이 맞는가, 증감표를 근거로 한 개형 추론이 논리적인가(f'(x)=0인 점이 모두 극값은 아님), 실생활 사례에서 원시함수와 도함수가 나타내는 양과 단위가 올바르게 대응하는가, 적분상수 C의 의미를 고려했는가.";
+    const txt = await callClaude(SYS_COACH, `${topicCtx()}\n[심화 탐구 질문] ${S.question.question}\n\n${modelSummary()}\n\n${extra}\n**잘 된 점** / **수정이 필요한 부분** / **더 깊게 생각해 볼 질문** 순서로 피드백하라.`);
+    setFb(S.info.topic === '1' ? 'm1.fb' : 'm2.fb', txt);
+  });
+}
+
+/* ----- STEP 5 ----- */
+const ANA_Q = {
+  '1': [
+    ['극한값이 존재하지 않는 이유를 수학적 언어로 설명하기', '좌극한, 우극한, 함숫값을 기호(lim)와 함께 사용해 설명하세요. 예: lim(x→a−) f(x) = ○, lim(x→a+) f(x) = △ 이므로 …'],
+    ['불연속이 실생활에서 의미하는 것', '경계점에서 실제로 무슨 일이 일어나나요? 점프의 크기는 무엇을 뜻하나요? 이 불연속은 누구에게 유리/불리한가요?'],
+    ['확장: 조건을 바꾸거나 다른 사례와 비교하기', '구간 단위를 바꾸면? 연속이 되도록 규칙을 바꾼다면 어떤 함수가 될까? 극한값은 있지만 불연속인 경우와 무엇이 다른가?']
+  ],
+  '2': [
+    ["도함수의 부호로 그래프 개형을 추론한 과정", "f'(x)>0, f'(x)<0인 구간과 f'(x)=0인 점을 근거로 증가·감소와 극대·극소를 판단한 과정을 설명하세요."],
+    ['도함수와 원시함수의 관계', 'f(x)는 f\'(x)의 원시함수입니다. 원시함수가 하나로 정해지지 않는 이유(적분상수 C)와 그래프의 관계를 설명하세요.'],
+    ["실생활 사례에서 도함수의 부호와 0의 의미", "실생활 사례에서 도함수가 양수/음수/0일 때 원시함수의 양은 어떻게 변하나요? 극값은 무엇을 뜻하나요?"]
+  ]
+};
+function rAnalysis() {
+  const t = S.info.topic, a = S.analysis, Q = ANA_Q[t];
+  const deep = (a.deepQs || []).map((q, i) => `<div class="dq"><div class="qq">Q${i + 1}. ${escH(q)}</div><textarea data-bind="analysis.deepAs.${i}" placeholder="내 생각을 적어 보세요" style="min-height:80px">${escH((a.deepAs || [])[i] || '')}</textarea></div>`).join('');
+  return `<div class="card"><h2>🧠 분석과 해석</h2><p class="lead">모델링 결과를 <b>수학적 언어</b>로 설명하고, 실생활의 의미로 해석합니다.</p>
+    ${topicBox()}
+    <div class="guide"><b>수학적 언어로 쓰는 법</b><ul>
+      <li>기호를 사용하세요: ${t === '1' ? 'lim(x→a−) f(x), lim(x→a+) f(x), f(a)' : "f'(x) > 0, f'(a) = 0, ∫f'(x)dx = f(x) + C"}</li>
+      <li>"그래서/따라서"로 <b>근거 → 결론</b>이 이어지게 쓰세요.</li>
+      <li>앞 단계의 표와 그래프의 <b>구체적인 값</b>을 인용하세요.</li></ul></div>
+    ${field('analysis.a1', '① ' + Q[0][0], { hint: Q[0][1], h: 130 })}
+    ${field('analysis.a2', '② ' + Q[1][0], { hint: Q[1][1], h: 130 })}
+    ${field('analysis.a3', '③ ' + Q[2][0], { hint: Q[2][1], h: 130 })}
+    <h3><span class="num">심화</span> AI 코치의 사고 확장 질문</h3>
+    <p class="small">지금까지의 탐구를 바탕으로 더 깊이 생각해 볼 질문을 받아 답해 보세요. 답변은 보고서의 확장 내용에 반영됩니다.</p>
+    <button class="btn b-ai" onclick="aiDeepQ(this)">🤖 사고 확장 질문 받기</button>
+    ${deep}
+    ${deep ? `<div style="margin-top:12px"><button class="btn b-ai" onclick="aiAnalysis(this)">🤖 내 분석·답변 피드백 받기</button></div>` : ''}
+    ${fbBox('analysis.fb')}
+    ${navBar()}</div>`;
+}
+function aiDeepQ(btn) {
+  runAI(btn, async () => {
+    const a = S.analysis;
+    const txt = await callClaude(SYS_COACH + '\n이번 요청은 반드시 JSON만 출력한다.', `${topicCtx()}\n[심화 탐구 질문] ${S.question.question}\n${modelSummary()}\n\n[학생 분석]\n① ${a.a1}\n② ${a.a2}\n③ ${a.a3}\n\n이 학생의 사고를 한 단계 더 깊게 만드는 소크라테스식 질문 3개를 만들어라. 학생이 쓴 내용의 빈틈이나 확장 가능성을 겨냥하고, 고2 수학Ⅱ 범위에서 답할 수 있어야 한다. 정답을 암시하지 말 것.\n출력: {"questions":["질문1","질문2","질문3"]}`, 800);
+    const j = parseJSON(txt); S.analysis.deepQs = (j.questions || []).slice(0, 3); S.analysis.deepAs = S.analysis.deepQs.map((_, i) => (S.analysis.deepAs || [])[i] || ''); save(); render();
+  });
+}
+function aiAnalysis(btn) {
+  runAI(btn, async () => {
+    const a = S.analysis;
+    const qa = (a.deepQs || []).map((q, i) => `Q${i + 1}. ${q}\nA. ${(a.deepAs || [])[i] || '(미작성)'}`).join('\n');
+    const txt = await callClaude(SYS_COACH, `${topicCtx()}\n[심화 탐구 질문] ${S.question.question}\n${modelSummary()}\n\n[학생 분석]\n① ${a.a1}\n② ${a.a2}\n③ ${a.a3}\n\n[사고 확장 질문과 답]\n${qa}\n\n**수학적 정확성** / **논리의 흐름(근거→결론)** / **보완하면 좋은 점** 순서로 피드백하라. 수식·용어 오류가 있으면 정확히 지적하라.`);
+    setFb('analysis.fb', txt);
+  });
+}
+
+/* ----- STEP 6 ----- */
+function rConclusion() {
+  return `<div class="card"><h2>🏁 결론과 성찰</h2><p class="lead">탐구 질문에 대한 답을 정리하고, 이번 탐구로 무엇이 달라졌는지 돌아봅니다.</p>
+    <div class="topicbox">❓ <b>나의 탐구 질문</b> — ${escH(S.question.question)}</div>
+    ${field('conclusion.conclusion', '① 결론: 탐구 질문에 대한 나의 답', { hint: '분석 결과를 근거로 한 문단', h: 130 })}
+    ${field('conclusion.learned', '② 새롭게 알게 된 점 · 수학 개념에 대한 이해의 변화', { hint: '수행평가 때와 비교해서', h: 120 })}
+    ${field('conclusion.next', '③ 탐구의 한계와 후속 탐구 계획', { hint: '이번에 다루지 못한 것, 더 해 보고 싶은 것', h: 110 })}
+    ${field('conclusion.refs', '④ 참고자료', { hint: '한 줄에 하나씩 (교과서, 요금표 출처 웹사이트, 도서 등)', h: 90, ph: '예: 수학Ⅱ 교과서(○○출판사), 3단원 함수의 연속\n예: ○○시 공영주차장 요금 안내, https://...' })}
+    <div style="margin-top:14px"><button class="btn b-ai" onclick="aiConclusion(this)">🤖 결론 점검 받기</button></div>
+    ${fbBox('conclusion.fb')}
+    ${navBar('보고서 만들기 →')}</div>`;
+}
+function aiConclusion(btn) {
+  runAI(btn, async () => {
+    const c = S.conclusion;
+    const txt = await callClaude(SYS_COACH, `${topicCtx()}\n[심화 탐구 질문] ${S.question.question}\n[분석 요약] ① ${S.analysis.a1}\n② ${S.analysis.a2}\n\n[결론] ${c.conclusion}\n[새롭게 알게 된 점] ${c.learned}\n[한계와 후속 탐구] ${c.next}\n\n결론이 탐구 질문에 직접 답하는지, 분석 결과와 일치하는지, 성찰이 구체적인지 점검하라. **잘한 점** / **보완할 점** 순서로 짧게.`, 900);
+    setFb('conclusion.fb', txt);
+  });
+}
+
+/* ----- STEP 7: 보고서 ----- */
+const REPORT_FIELDS = [
+  ['title', '보고서 제목', 50],
+  ['motivation', 'Ⅰ-1. 탐구 동기', 120],
+  ['review', 'Ⅰ-2. 수행평가 활동 돌아보기', 130],
+  ['question', 'Ⅱ-1. 심화 탐구 질문', 60],
+  ['method', 'Ⅱ-2. 탐구 방법', 110],
+  ['modeling', 'Ⅲ. 수학적 모델링 설명', 150],
+  ['analysis', 'Ⅳ. 분석 결과', 180],
+  ['application', 'Ⅴ. 실생활 해석 및 확장', 160],
+  ['conclusion', 'Ⅵ-1. 결론', 130],
+  ['reflection', 'Ⅵ-2. 느낀 점 및 후속 탐구', 130],
+  ['references', '참고자료', 80]
+];
+function rawReport() {
+  const t = S.info.topic, a = S.analysis, c = S.conclusion;
+  const deep = (a.deepQs || []).map((q, i) => (a.deepAs || [])[i] ? `(${q}) ${(a.deepAs || [])[i]}` : '').filter(Boolean).join('\n');
+  return {
+    title: `${TOPICS[t].reportName}`,
+    motivation: S.question.motive,
+    review: [S.review.summary, S.review.concept].filter(Boolean).join('\n'),
+    question: S.question.question,
+    method: S.question.method,
+    modeling: t === '1' ? [S.m1.caseDesc, S.m1.explain].filter(Boolean).join('\n') : [S.m2.caseDesc, S.m2.explain].filter(Boolean).join('\n'),
+    analysis: [a.a1, a.a2].filter(Boolean).join('\n'),
+    application: [a.a3, deep].filter(Boolean).join('\n'),
+    conclusion: c.conclusion,
+    reflection: [c.learned, c.next].filter(Boolean).join('\n'),
+    references: c.refs
+  };
+}
+function rReport() {
+  const R = S.report;
+  const fields = R ? REPORT_FIELDS.map(([k, l, h]) => k === 'title'
+      ? `<label class="f">${l}</label><input type="text" data-bind="report.${k}" value="${escH(R[k] || '')}">`
+      : `<label class="f">${l}</label><textarea data-bind="report.${k}" style="min-height:${h}px">${escH(R[k] || '')}</textarea>`).join('') : '';
+  return `<div class="card"><h2>📄 보고서 완성</h2><p class="lead">지금까지의 탐구 기록으로 보고서 초안을 만들고, 직접 다듬은 뒤 <b>한글(HWPX) 파일</b>로 내려받습니다.</p>
+    <div class="guide"><b>보고서 만들기 순서</b><ul>
+      <li><b>AI로 문장 다듬기</b>: 내가 입력한 내용만 사용해 보고서 문체로 정리합니다. (새로운 사실을 만들어 넣지 않도록 지시되어 있습니다.)</li>
+      <li><b>내 입력 그대로 채우기</b>: AI 없이 단계별 입력 내용을 그대로 옮깁니다.</li>
+      <li>초안은 반드시 <b>읽고 내 말로 고친 뒤</b> 내려받으세요. 함수식·표(극한표/증감표)는 모델링 단계의 내용이 자동으로 들어갑니다.</li></ul></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn b-ai" onclick="aiReport(this)">🤖 AI로 보고서 문장 다듬기</button>
+      <button class="btn b-ghost" onclick="fillRaw()">📋 내 입력 그대로 채우기</button>
+    </div>
+    ${R ? `<div class="rsec">${fields}</div>
+      <h3><span class="num">미리보기</span> 보고서 미리보기 <button class="btn b-ghost b-sm" onclick="renderPreview()">↻ 새로고침</button></h3>
+      <div class="preview" id="pv"></div>
+      <div class="check-list" id="checks"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn b-ok b-big" onclick="downloadHwpx()">⬇️ 한글(HWPX) 파일 내려받기</button>
+      </div>
+      <p class="small" style="text-align:center">파일명: ${escH(fileName())} · 한글 2014 이상에서 열 수 있습니다. 그래프는 모델링 단계의 🖼 PNG 저장 후 한글에서 붙여 넣으세요.</p>`
+    : '<p class="small" style="margin-top:12px">위 버튼 중 하나를 눌러 초안을 만드세요.</p>'}
+    ${navBar()}</div>`;
+}
+function fillRaw() {
+  if (S.report && !confirm('현재 초안을 내 입력 내용으로 덮어쓸까요?')) return;
+  S.report = rawReport(); save(); render(); renderPreview();
+}
+function aiReport(btn) {
+  if (S.report && !confirm('현재 초안을 AI 정리본으로 덮어쓸까요? (직접 수정한 내용은 사라집니다)')) return;
+  runAI(btn, async () => {
+    const raw = rawReport();
+    const sys = `너는 고등학생의 수학 탐구 기록을 보고서 문장으로 정리하는 편집자다.
+규칙:
+1) 학생이 입력한 내용·수치·사례·출처만 사용한다. 새로운 사실, 수치, 사례, 출처를 절대 만들어 넣지 않는다.
+2) 학생 1인칭 관점의 서술체('~하였다', '~했다', '~을 알 수 있었다')로 쓰고, 고2 학생이 쓴 것처럼 자연스럽고 과장 없이 쓴다.
+3) 학생의 생각과 표현을 최대한 살리고, 문장 연결·맞춤법·수학 용어만 다듬는다. 입력이 비어 있는 항목은 빈 문자열로 둔다.
+4) 수식은 읽기 쉽게 쓴다(x² , lim(x→a−) f(x), f'(x) 등). 마크다운 기호(**, #, -)는 쓰지 않는다. 문단은 \\n으로 구분한다.
+5) 반드시 JSON 하나만 출력한다.`;
+    const user = `${topicCtx()}\n\n[학생 기록]\n${JSON.stringify(raw, null, 1)}\n\n[모델링 자료]\n${modelSummary()}\n\n[사고 확장 질문과 답]\n${(S.analysis.deepQs || []).map((q, i) => `Q. ${q}\nA. ${(S.analysis.deepAs || [])[i] || ''}`).join('\n')}\n\n위 기록으로 보고서 각 항목을 작성하라. title은 탐구 질문을 반영한 25자 이내 제목. modeling에는 사례·변수의 의미·함수를 구성한 이유를, analysis에는 표의 값을 근거로 한 수학적 분석을, application에는 실생활 해석과 확장(사고 확장 답변 포함)을 쓴다. references는 학생이 적은 그대로 줄바꿈으로 둔다.\n출력 형식: {"title":"","motivation":"","review":"","question":"","method":"","modeling":"","analysis":"","application":"","conclusion":"","reflection":"","references":""}`;
+    const txt = await callClaude(sys, user, 5000);
+    const j = parseJSON(txt);
+    const R = {}; REPORT_FIELDS.forEach(([k]) => R[k] = String(j[k] ?? raw[k] ?? ''));
+    S.report = R; save(); render(); renderPreview();
+  });
+}
+function fileName() {
+  const i = S.info; const safe = s => String(s || '').replace(/[^0-9A-Za-z가-힣_\- ]/g, '').trim();
+  return `${safe(i.cls)}반_${safe(i.sid)}_${safe(i.name)}_심화탐구보고서.hwpx`;
+}
+
+/* 보고서 블록 구성 — 미리보기와 HWPX가 같은 구조를 사용 */
+function makeBlocks() {
+  const R = S.report, i = S.info, t = i.topic, T = TOPICS[t];
+  const B = [];
+  const today = new Date(); const ds = `${today.getFullYear()}. ${today.getMonth() + 1}. ${today.getDate()}.`;
+  B.push({ type: 'title', text: R.title || T.reportName });
+  B.push({ type: 'blank' });
+  B.push({ type: 'table', widths: [8504, 12756, 8504, 12756], rows: [
+    [{ text: '수업반', header: 1 }, { text: i.cls }, { text: '학번', header: 1 }, { text: i.sid }],
+    [{ text: '이름', header: 1 }, { text: i.name }, { text: '작성일', header: 1 }, { text: ds }],
+    [{ text: '수행평가 주제', header: 1 }, { text: T.full, colSpan: 3, align: 'left' }],
+    [{ text: '심화 탐구 질문', header: 1 }, { text: R.question || S.question.question, colSpan: 3, align: 'left' }]
+  ] });
+  B.push({ type: 'blank' });
+  B.push({ type: 'heading', text: 'Ⅰ. 탐구 동기 및 수행평가 돌아보기' });
+  B.push({ type: 'sub', text: '1. 탐구 동기' }); B.push({ type: 'para', text: R.motivation });
+  B.push({ type: 'sub', text: '2. 수행평가 활동 돌아보기' }); B.push({ type: 'para', text: R.review });
+  B.push({ type: 'heading', text: 'Ⅱ. 탐구 질문 및 탐구 방법' });
+  B.push({ type: 'sub', text: '1. 심화 탐구 질문' }); B.push({ type: 'para', text: R.question });
+  B.push({ type: 'sub', text: '2. 탐구 방법' }); B.push({ type: 'para', text: R.method });
+  B.push({ type: 'heading', text: 'Ⅲ. 수학적 모델링' });
+  B.push({ type: 'para', text: R.modeling });
+  if (t === '1') {
+    const m = S.m1;
+    B.push({ type: 'sub', text: '■ 변수의 의미와 구성한 함수' });
+    const pcs = m.pieces.filter(p => p.expr.trim());
+    const rows = [[{ text: 'x의 의미', header: 1 }, { text: m.xMeaning, align: 'left' }], [{ text: 'y의 의미', header: 1 }, { text: m.yMeaning, align: 'left' }]];
+    rows.push([{ text: '함수 f(x)', header: 1 }, { text: pcs.map(p => `${pretty(p.expr)}   (${pieceRangeText(p)})`).join('\n'), align: 'left' }]);
+    B.push({ type: 'table', widths: [8504, 34016], rows });
+  } else {
+    const m = S.m2;
+    B.push({ type: 'sub', text: '■ 분석한 함수와 도함수' });
+    B.push({ type: 'table', widths: [8504, 34016], rows: [
+      [{ text: 'f(x)', header: 1 }, { text: pretty(m.fexpr), align: 'left' }],
+      [{ text: "f'(x)", header: 1 }, { text: pretty(m.dfexpr), align: 'left' }]] });
+    B.push({ type: 'sub', text: '■ 실생활 도식: 원시함수 ↔ 도함수' });
+    B.push({ type: 'table', widths: [10630, 10630, 10630, 10630], rows: [
+      [{ text: '독립변수', header: 1 }, { text: '원시함수가 나타내는 양', header: 1 }, { text: '도함수가 나타내는 양', header: 1 }, { text: '관계', header: 1 }],
+      [{ text: m.qVar }, { text: m.qPrim }, { text: m.qDeriv }, { text: '미분 →\n← 적분(+C)' }]] });
+    if (m.diagram.trim()) B.push({ type: 'para', text: m.diagram });
+  }
+  B.push({ type: 'heading', text: 'Ⅳ. 분석 결과' });
+  if (t === '1') {
+    const A = analyzePieces();
+    if (A.points.length) {
+      B.push({ type: 'sub', text: '■ 경계점에서의 극한과 연속' });
+      B.push({ type: 'table', widths: [7086, 7086, 7087, 7087, 7087, 7087], rows: [
+        ['x = a', '좌극한', '우극한', '함숫값 f(a)', '극한값', '연속성'].map(s => ({ text: s, header: 1 })),
+        ...A.points.map(p => [fmt(p.a), fmt(p.L), fmt(p.R), p.fa === null ? '정의 안 됨' : fmt(p.fa), p.limExists ? '존재(' + fmt(p.L) + ')' : '존재하지 않음', p.cont ? '연속' : '불연속'].map(s => ({ text: s })))] });
+    }
+  } else {
+    const A = analyzePoly();
+    if (A.table) {
+      B.push({ type: 'sub', text: '■ 증감표' });
+      const n = A.table[0].length; const first = 6000; const rest = Math.floor((42520 - first) / (n - 1));
+      const widths = [first, ...Array(n - 1).fill(rest)]; widths[n - 1] += 42520 - first - rest * (n - 1);
+      B.push({ type: 'table', widths, rows: A.table.map((r, ri) => r.map((c, ci) => ({ text: c, header: ri === 0 || ci === 0 ? 1 : 0 }))) });
+    }
+  }
+  B.push({ type: 'para', text: R.analysis });
+  B.push({ type: 'heading', text: 'Ⅴ. 실생활 해석 및 확장' });
+  B.push({ type: 'para', text: R.application });
+  B.push({ type: 'heading', text: 'Ⅵ. 결론 및 성찰' });
+  B.push({ type: 'sub', text: '1. 결론' }); B.push({ type: 'para', text: R.conclusion });
+  B.push({ type: 'sub', text: '2. 느낀 점 및 후속 탐구' }); B.push({ type: 'para', text: R.reflection });
+  if ((R.references || '').trim()) { B.push({ type: 'heading', text: '참고자료' }); B.push({ type: 'para', text: R.references }); }
+  B.push({ type: 'blank' });
+  B.push({ type: 'right', text: `${CONFIG.SCHOOL} ${i.cls}반 ${i.sid} ${i.name}` });
+  return B;
+}
+function renderPreview() {
+  const pv = $('pv'); if (!pv || !S.report) return;
+  const B = makeBlocks(); let h = '';
+  B.forEach(b => {
+    if (b.type === 'title') h += `<div class="pt">${escH(b.text)}</div>`;
+    else if (b.type === 'heading') h += `<div class="ph">${escH(b.text)}</div>`;
+    else if (b.type === 'sub') h += `<div class="ps">${escH(b.text)}</div>`;
+    else if (b.type === 'para') h += String(b.text || '').split('\n').filter(l => l.trim()).map(l => `<p class="pp">${escH(l)}</p>`).join('');
+    else if (b.type === 'right') h += `<p style="text-align:right">${escH(b.text)}</p>`;
+    else if (b.type === 'blank') h += '<div style="height:8px"></div>';
+    else if (b.type === 'table') h += '<table>' + b.rows.map(r => '<tr>' + r.map(c => `<td class="${c.header ? 'h' : ''} ${c.align === 'left' ? 'l' : ''}" colspan="${c.colSpan || 1}">${escH(c.text).replace(/\n/g, '<br>')}</td>`).join('') + '</tr>').join('') + '</table>';
+  });
+  pv.innerHTML = h;
+  // 점검
+  const R = S.report, chk = [];
+  const empty = REPORT_FIELDS.filter(([k]) => !String(R[k] || '').trim()).map(([, l]) => l);
+  chk.push(empty.length ? `<div class="msg wn">✏️ 비어 있는 항목: ${empty.map(escH).join(', ')}</div>` : '<div class="msg ok">✅ 모든 항목이 채워졌습니다.</div>');
+  const total = REPORT_FIELDS.reduce((s, [k]) => s + String(R[k] || '').replace(/\s/g, '').length, 0);
+  chk.push(`<div class="small">본문 분량: 공백 제외 약 ${total.toLocaleString()}자</div>`);
+  $('checks').innerHTML = chk.join('');
+}
+function downloadHwpx() {
+  try {
+    const bytes = HwpxBuilder.build(makeBlocks(), { title: S.report.title, creator: S.info.name });
+    const blob = new Blob([bytes], { type: 'application/hwp+zip' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName();
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('보고서를 내려받았습니다 🎉');
+  } catch (e) { alert('파일 생성 중 오류: ' + e.message); }
+}
+
+/* ===================== 저장/불러오기 ===================== */
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const i = S.info; a.download = `심화탐구_진행상황_${i.sid || ''}_${i.name || ''}.json`; a.click();
+  toast('진행상황 파일을 저장했습니다');
+}
+function importJSON(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { S = Object.assign(blankState(), JSON.parse(rd.result)); save(); render(); if (S.step === 6) renderPreview(); toast('불러왔습니다'); } catch (e) { alert('파일을 읽을 수 없습니다.'); } };
+  rd.readAsText(f); ev.target.value = '';
+}
+
+/* ===================== 교사 설정 ===================== */
+function openSettings() { $('setBg').classList.add('show'); $('pinArea').style.display = ''; $('setArea').style.display = 'none'; $('pinIn').value = ''; setTimeout(() => $('pinIn').focus(), 50); }
+function closeSettings() { $('setBg').classList.remove('show'); }
+function checkPin() {
+  if ($('pinIn').value !== CONFIG.TEACHER_PIN) { toast('비밀번호가 다릅니다'); return; }
+  const st = getSettings();
+  $('pinArea').style.display = 'none'; $('setArea').style.display = '';
+  $('setKey').value = st.key; $('setModel').value = st.model; $('setClasses').value = st.classes.join(', '); $('apiTest').innerHTML = '';
+}
+function saveSettings() {
+  const s = { key: $('setKey').value.trim(), model: $('setModel').value.trim() || CONFIG.MODEL, classes: $('setClasses').value.split(',').map(x => x.trim()).filter(Boolean) };
+  try { localStorage.setItem(SET_KEY, JSON.stringify(s)); } catch (e) {}
+  closeSettings(); render(); toast('설정을 저장했습니다');
+}
+async function testApi() {
+  const s = { key: $('setKey').value.trim(), model: $('setModel').value.trim() || CONFIG.MODEL, classes: $('setClasses').value.split(',').map(x => x.trim()).filter(Boolean) };
+  try { localStorage.setItem(SET_KEY, JSON.stringify(s)); } catch (e) {}
+  $('apiTest').innerHTML = '<div class="msg wn">연결 확인 중...</div>';
+  try { const t = await callClaude('한 단어로만 답하라.', '연결 확인. "성공"이라고만 답하라.', 20); $('apiTest').innerHTML = `<div class="msg ok">✅ 연결 성공 (${escH(s.model)}): ${escH(t)}</div>`; }
+  catch (e) { $('apiTest').innerHTML = `<div class="msg ng">❌ ${escH(e.message)}</div>`; }
+}
+$('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+
+/* ===================== 시작 ===================== */
+loadState();
+render();
+if (S.step === 6) renderPreview();
+document.addEventListener('input', e => { if (S.step === 6 && e.target.dataset && e.target.dataset.bind && e.target.dataset.bind.startsWith('report.')) { clearTimeout(window._pv); window._pv = setTimeout(renderPreview, 400); } });
+</script>
+</body>
+</html>
